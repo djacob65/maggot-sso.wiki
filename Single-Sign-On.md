@@ -131,7 +131,7 @@
 
 ```lua
        local opts = {
-           discovery = "http://147.100.179.189:8080/realms/Maggot/.well-known/openid-configuration",
+           discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
            client_id = "api-maggot",
            client_secret = "uV2lDobVxTXEvJsoKmW1eaXC8DVFmGHu",
            session_contents = {id_token=true}
@@ -160,7 +160,7 @@ USERNAME='djacob'
 PASSWORD='djpassword'
 
 # Web API URL
-API_URL='http://147.100.179.189/maggot/metadata/frim1?format=maggot'
+API_URL='http://10.0.0.106/maggot/metadata/frim1?format=maggot'
 
 # Get Access Token
 JSON=$(curl -s -H 'Content-Type: application/x-www-form-urlencoded' \
