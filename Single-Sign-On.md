@@ -147,6 +147,8 @@
         ngx.req.set_header("X-Token", res.access_token)
 ```
 
+<br>
+
 * Example of API invoking in a shell script using [cURL](https://en.wikipedia.org/wiki/CURL)Example of API invoking in a shell script using [cURL](https://en.wikipedia.org/wiki/CURL)
 
 ```shell
@@ -179,6 +181,8 @@ curl -s -H 'accept: application/json' -H "API-KEY: XX" -H "Authorization: Bearer
      -X GET $API_URL; echo; echo;
 ```
 
+<br>
+
 * **Note**: it is necessary to specify **in the header** of the request **the 'API-KEY' variable** with any value. Indeed it is by this means that we can differentiate between the two types of access (direct access vs redirection to the login page). See [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf):
 
 ```lua
@@ -188,6 +192,8 @@ else
 ... redirection to the login page ...
 end
 ```
+
+<br>
 
 * Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):
 
@@ -235,5 +241,7 @@ end
 }
 ```
 
+<br>
+<br>
 
 
