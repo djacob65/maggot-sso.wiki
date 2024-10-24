@@ -31,7 +31,7 @@
 
 * Then at least one user to whom we associate a role (here *users*):
 
-![user](https://github.com/user-attachments/assets/d2c15962-426d-42dc-8cc4-48e20c60a6bd)
+![user](https://github.com/user-attachments/assets/1c5cf5eb-fcd1-43a1-bab6-d30af05f4ddf)
 
 <br>
 <br>
