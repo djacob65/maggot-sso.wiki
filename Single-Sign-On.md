@@ -147,7 +147,7 @@
 
 <br>
 
-* Example of API invoking in a shell script using [cURL](https://en.wikipedia.org/wiki/CURL)
+* Example of API invoking in a shell script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
 
 ```shell
 # Keycloak variables
