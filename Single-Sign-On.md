@@ -36,10 +36,9 @@
 
 ### Authenticate users who want to access the web application
 
->>>
- **Important** : We need to create **one clients**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*, 
-the other <b>to directly access the resources provided by the web API</b> using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
+* We need to create **one clients**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*
 
+>>>
 (*) *Clients are entities that can request Keycloak to authenticate a user. Most often, clients are applications and services that want to use Keycloak to secure themselves and provide a single sign-on solution. Clients can also be entities that just want to request identity information or an access token so that they can securely invoke other services on the network that are secured by Keycloak.*
 >>>
 
