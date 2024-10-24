@@ -1,3 +1,6 @@
+<font size="-1"><b>trick</b>: just do a CTRL+click (on Windows and Linux) or CMD+click (on MacOS) on to open links in a new tab</font>
+---
+
 ## Purpose
 
 * Implement [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) authentication through a web application without modifying it.
