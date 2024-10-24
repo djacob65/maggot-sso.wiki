@@ -15,6 +15,8 @@
 
 ## Implementation
 
+* See an [online example](http://147.100.179.189/maggot)
+
 * In keycloak we need to create a realm (here *Maggot*):
 
 ![realm](https://github.com/user-attachments/assets/0be9f5ff-161d-49fe-8010-256e2be799d8)
