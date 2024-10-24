@@ -15,35 +15,33 @@
 
 ## Implementation
 
-* In keycloak we need to create a realm (here *myrealm*):
+* In keycloak we need to create a realm (here *Maggot*):
 
-![realm](uploads/5d96105a7ff0ec8f6a2bd5912f4937b0/realm.png)
+![realm](https://github.com/user-attachments/assets/0be9f5ff-161d-49fe-8010-256e2be799d8)
 
 <br>
 
 * to which we add roles (here *admin* and *users*) :
 
-![realm-roles](uploads/2e2c445d62f0cc7f21417953667d1a2e/realm-roles.png)
+![realm-roles](https://github.com/user-attachments/assets/37f56d35-5a29-44af-b448-13b4da1f9ac9)
 
 <br>
 
 * Then at least one user to whom we associate a role (here *users*):
 
-![user](uploads/e05e194cf240f1a1b0352b9cb5dae04e/user.png)
+![user](https://github.com/user-attachments/assets/d2c15962-426d-42dc-8cc4-48e20c60a6bd)
 
 <br>
 <br>
+
+### Authenticate users who want to access the web application
 
 >>>
- **Important** : We need two configurations i.e **two clients**(*), one <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*, the other <b>to directly access the resources provided by the web API</b> using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
+ **Important** : We need to create **one clients**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*, 
+the other <b>to directly access the resources provided by the web API</b> using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
 
 (*) *Clients are entities that can request Keycloak to authenticate a user. Most often, clients are applications and services that want to use Keycloak to secure themselves and provide a single sign-on solution. Clients can also be entities that just want to request identity information or an access token so that they can securely invoke other services on the network that are secured by Keycloak.*
 >>>
-
-<br>
-<br>
-
-### 1- Authenticate users who want to access the web application
 
 * We have the following sequence diagram of the standard flow:
 
@@ -53,7 +51,7 @@
 
 * Creating and configuring a client in keycloak: only the standard flow needs to be specified to make redirections
 
-![client_1](uploads/28659620291f13940b68b7ec150c4943/client_1.png)
+![client](https://github.com/user-attachments/assets/b833c158-afef-4fd6-a357-655509c38eec)
 
 <br>
 
