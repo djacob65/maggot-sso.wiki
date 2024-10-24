@@ -89,7 +89,7 @@
 ```
 <br>
 
-* **Note**: It is important to highlight that a session is managed per realm (here *session_cache_Maggot* for *Maggot* realm). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as it has its own session.
+* **Note**: It is important to highlight that a session is managed per realm (here *session_cache_Maggot* for *Maggot* realm). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as each realm  has its own session.
 
 <br>
 <br>
