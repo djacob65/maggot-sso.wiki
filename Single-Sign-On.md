@@ -199,25 +199,24 @@ end
 
 ```json
 {
-  "exp": 1727764033,
-  "iat": 1727762533,
-  "jti": "670e342a-169b-4605-a1c7-4147118d132d",
-  "iss": "http://10.0.0.106:8080/realms/myrealm",
+  "exp": 1729776742,
+  "iat": 1729776442,
+  "jti": "0d08be5c-e0b0-4b89-8680-848589d0eb9c",
+  "iss": "http://10.0.0.106:8080/realms/Maggot",
   "aud": "account",
-  "sub": "02b2a9ef-c523-42a7-a379-390bb43cfac8",
+  "sub": "233a2dc3-b7df-46b2-9d5e-52bd17fd00b6",
   "typ": "Bearer",
   "azp": "api-maggot",
-  "session_state": "e45a09a7-0160-4778-86fb-6459e14d0910",
+  "sid": "78b62332-463f-4271-a40f-b38e91546260",
   "acr": "1",
   "allowed-origins": [
-    "*"
+    "http://10.0.0.106"
   ],
   "realm_access": {
     "roles": [
-      "default-roles-Maggot",
       "offline_access",
       "uma_authorization",
-      "users"
+      "default-roles-maggot"
     ]
   },
   "resource_access": {
@@ -229,12 +228,10 @@ end
       ]
     }
   },
-  "scope": "email profile",
-  "sid": "e45a09a7-0160-4778-86fb-6459e14d0910",
+  "scope": "profile email",
   "email_verified": false,
   "name": "Daniel Jacob",
   "preferred_username": "djacob",
-  "locale": "en",
   "given_name": "Daniel",
   "family_name": "Jacob",
   "email": "daniel.jacob@inrae.fr"
