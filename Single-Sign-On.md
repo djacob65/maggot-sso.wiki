@@ -64,7 +64,7 @@
            redirect_uri_path = "/maggot/Maggot/redirect_uri",
            discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
            client_id = "maggot",
-           client_secret = "SOCbsBsXiFYzWd2cWTRangkCqJYU6vQy",
+           client_secret = "GUWHrrBXnJp3dtT3Nl15olqDgyxaGGx2",
            scope = "openid email",
            access_token_expires_leeway = 30,
            renew_access_token_on_expiry = true,
@@ -133,7 +133,7 @@
        local opts = {
            discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
            client_id = "api-maggot",
-           client_secret = "uV2lDobVxTXEvJsoKmW1eaXC8DVFmGHu",
+           client_secret = "FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7",
            session_contents = {id_token=true}
        }
 
@@ -154,7 +154,7 @@
 ```shell
 # Keycloak variables
 CLIENT_ID='api-maggot'
-CLIENT_SECRET='uV2lDobVxTXEvJsoKmW1eaXC8DVFmGHu'
+CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
 TOKEN_URL='http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/token'
 
 # User credentials
