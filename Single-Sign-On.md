@@ -127,6 +127,113 @@
 
 <br>
 
+* The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
+
+```lua
+       local opts = {
+           discovery = "http://147.100.179.189:8080/realms/Maggot/.well-known/openid-configuration",
+           client_id = "api-maggot",
+           client_secret = "uV2lDobVxTXEvJsoKmW1eaXC8DVFmGHu",
+           session_contents = {id_token=true}
+       }
+
+       -- call bearer_jwt_verify for OAuth 2.0 JWT validation
+       local res, err = require("resty.openidc").bearer_jwt_verify(opts)
+       if err then
+           ngx.status = 403
+           ngx.exit(ngx.HTTP_FORBIDDEN)
+        end
+
+        ngx.req.set_header("X-Token", res.access_token)
+```
+
+* Example of API invoking in a shell script using [cURL](https://en.wikipedia.org/wiki/CURL)Example of API invoking in a shell script using [cURL](https://en.wikipedia.org/wiki/CURL)
+
+```shell
+# Keycloak variables
+CLIENT_ID='api-maggot'
+CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
+TOKEN_URL='http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/token'
+
+# User credentials
+USERNAME='djacob'
+PASSWORD='djpassword'
+
+# Web API URL
+API_URL='http://147.100.179.189/maggot/metadata/frim1?format=maggot'
+
+# Get Access Token
+JSON=$(curl -s -H 'Content-Type: application/x-www-form-urlencoded' \
+      -d "client_id=$CLIENT_ID" -d "client_secret=$CLIENT_SECRET" \
+      -d 'grant_type=password' -d "username=$USERNAME" -d "password=$PASSWORD" $TOKEN_URL)
+
+TOKEN=$(echo $JSON | jq -r '.access_token')
+REFRESH_TOKEN=$(echo $JSON | jq -r '.refresh_token')
+
+# Extracting the payload from the access token (optional)
+echo $TOKEN | sed -e "s/\./\n/g" | head -n -1 | tail -1 | base64 --decode 2>/dev/null | jq
+
+# Make a request to the protected API
+# Note: API-KEY is needed in the header
+curl -s -H 'accept: application/json' -H "API-KEY: XX" -H "Authorization: Bearer $TOKEN" \
+     -X GET $API_URL; echo; echo;
+```
+
+* **Note**: it is necessary to specify **in the header** of the request **the 'API-KEY' variable** with any value. Indeed it is by this means that we can differentiate between the two types of access (direct access vs redirection to the login page). See [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf):
+
+```lua
+if ngx.req.get_headers()["API-KEY"] ~= nil then
+... direct access ...
+else
+... redirection to the login page ...
+end
+```
+
+* Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):
+
+```json
+{
+  "exp": 1727764033,
+  "iat": 1727762533,
+  "jti": "670e342a-169b-4605-a1c7-4147118d132d",
+  "iss": "http://10.0.0.106:8080/realms/myrealm",
+  "aud": "account",
+  "sub": "02b2a9ef-c523-42a7-a379-390bb43cfac8",
+  "typ": "Bearer",
+  "azp": "api-client",
+  "session_state": "e45a09a7-0160-4778-86fb-6459e14d0910",
+  "acr": "1",
+  "allowed-origins": [
+    "*"
+  ],
+  "realm_access": {
+    "roles": [
+      "default-roles-myrealm",
+      "offline_access",
+      "uma_authorization",
+      "users"
+    ]
+  },
+  "resource_access": {
+    "account": {
+      "roles": [
+        "manage-account",
+        "manage-account-links",
+        "view-profile"
+      ]
+    }
+  },
+  "scope": "email profile",
+  "sid": "e45a09a7-0160-4778-86fb-6459e14d0910",
+  "email_verified": false,
+  "name": "Daniel Jacob",
+  "preferred_username": "djacob",
+  "locale": "en",
+  "given_name": "Daniel",
+  "family_name": "Jacob",
+  "email": "daniel.jacob@inrae.fr"
+}
+```
 
 
 
