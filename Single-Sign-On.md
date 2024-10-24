@@ -58,41 +58,46 @@ the other <b>to directly access the resources provided by the web API</b> using 
 * The corresponding configuration part in the [nginx.conf](https://forgemia.inra.fr/wapnmr/sso/-/blob/main/nginx/nginx.conf?ref_type=heads) file
 
 ```lua
-local opts = {
-     redirect_uri_path = "/redirect_uri",
-     discovery = "http://10.0.0.106:8080/realms/myrealm/.well-known/openid-configuration",
-     client_id = "nginx",
-     client_secret = "GUWHrrBXnJp3dtT3Nl15oIqDgyxaGGx2",
-     scope = "openid email",
-     access_token_expires_leeway = 30,
-     renew_access_token_on_expiry = true,
-     redirect_uri_scheme = "http",
-     logout_path = "/logout",
-     revoke_tokens_on_logout = true,
-     redirect_after_logout_uri = "http://10.0.0.106:8080/realms/myrealm/protocol/openid-connect/logout?client_id=nginx",
-     redirect_after_logout_with_id_token_hint = false,
-     session_contents = {id_token=true, access_token=true}
-}
-local res, err = require("resty.openidc").authenticate(opts)
-if err then
-   ngx.status = 403
-   ngx.say(err)
-   ngx.exit(ngx.HTTP_FORBIDDEN)
-end
-ngx.req.set_header("X-Token", res.access_token)
+          access_by_lua_block {
+             require("sessions_store")
+             local opts = {
+                redirect_uri_path = "/maggot/Maggot/redirect_uri",
+                discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
+                client_id = "maggot",
+                client_secret = "SOCbsBsXiFYzWd2cWTRangkCqJYU6vQy",
+                scope = "openid email",
+                access_token_expires_leeway = 30,
+                renew_access_token_on_expiry = true,
+                redirect_uri_scheme = "http",
+                logout_path = "/maggot/logout",
+                revoke_tokens_on_logout = true,
+                redirect_after_logout_uri = "http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/logout?client_id=maggot",
+                redirect_after_logout_with_id_token_hint = false,
+                session_contents = {id_token=true, access_token=true},
+                session_store = shared_dict_session_store("session_cache_maggot")
+             }
+             local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience="Maggot"})
+             if ( err  or ( res.id_token.aud ~= opts.client_id ) ) then
+                ngx.status = 403
+                ngx.exit(ngx.HTTP_FORBIDDEN)
+             end
+             ngx.req.set_header("KC-Token", res.access_token)
+             ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
+             ngx.header['Authorization'] = "Bearer " .. res.access_token
+          }
 ```
 
 <br>
 
 * When you want to access the application's web page (here http://10.0.0.106), you are redirected to the keycloak login page.
 
-![login](uploads/834a1af0218b6ae7df37b49d5653f41a/login.png)
+![login](https://github.com/user-attachments/assets/ed8e6d45-9c0d-42d3-a9af-a4c2fec77b7e)
 
 <br>
 
 * To log out, simply call the url http://10.0.0.106/logout and you will get the keycloak logout page.
 
-![logout](uploads/e4f32a9d2d300ea019d0393520bce58a/logout.png)
+![logout](https://github.com/user-attachments/assets/c44149e2-672a-450d-bd29-fefa883a45ff)
 
 <br>
 <br>
