@@ -45,7 +45,7 @@ the other <b>to directly access the resources provided by the web API</b> using 
 
 * We have the following sequence diagram of the standard flow:
 
-![flow1](uploads/4911c738cebe5c69974aac17ac969fd4/flow1.png)
+![flow1](https://github.com/user-attachments/assets/d60d7c4b-50f9-4292-a49d-e6386c920f12)
 
 <br>
 
