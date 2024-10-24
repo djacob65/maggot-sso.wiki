@@ -111,7 +111,9 @@
 ### Access to resources provided by the web API using a web token
 
 * We have the following sequence diagram of the direct access flow:
+
 <br>
+
 ![flow2](https://github.com/user-attachments/assets/6f20f6ca-273d-4952-9fe5-e6279c23bb18)
 
 <br>
