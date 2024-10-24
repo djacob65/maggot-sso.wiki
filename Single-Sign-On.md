@@ -206,7 +206,7 @@ end
   "aud": "account",
   "sub": "02b2a9ef-c523-42a7-a379-390bb43cfac8",
   "typ": "Bearer",
-  "azp": "api-client",
+  "azp": "api-maggot",
   "session_state": "e45a09a7-0160-4778-86fb-6459e14d0910",
   "acr": "1",
   "allowed-origins": [
@@ -214,7 +214,7 @@ end
   ],
   "realm_access": {
     "roles": [
-      "default-roles-myrealm",
+      "default-roles-Maggot",
       "offline_access",
       "uma_authorization",
       "users"
