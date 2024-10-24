@@ -154,7 +154,7 @@
 ```shell
 # Keycloak variables
 CLIENT_ID='api-maggot'
-CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
+CLIENT_SECRET='uV2lDobVxTXEvJsoKmW1eaXC8DVFmGHu'
 TOKEN_URL='http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/token'
 
 # User credentials
