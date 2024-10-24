@@ -38,7 +38,7 @@
 
 ### Authenticate users who want to access the web application
 
-* We need to create **one clients**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*
+* We need to create **first client**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*
 
 >>>
 (*) *Clients are entities that can request Keycloak to authenticate a user. Most often, clients are applications and services that want to use Keycloak to secure themselves and provide a single sign-on solution. Clients can also be entities that just want to request identity information or an access token so that they can securely invoke other services on the network that are secured by Keycloak.*
@@ -106,4 +106,16 @@
 
 <br>
 <br>
+<br>
+
+### Access to resources provided by the web API using a web token
+
+* We have the following sequence diagram of the standard flow:
+![flow2](https://github.com/user-attachments/assets/6f20f6ca-273d-4952-9fe5-e6279c23bb18)
+
+<br>
+
+* We need to create a ***second client** to directly access the resources provided by the web API using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
+
+
 
