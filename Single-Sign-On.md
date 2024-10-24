@@ -74,7 +74,7 @@
            redirect_after_logout_uri = "http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/logout?client_id=maggot",
            redirect_after_logout_with_id_token_hint = false,
            session_contents = {id_token=true, access_token=true},
-           session_store = shared_dict_session_store("session_cache_maggot")
+           session_store = shared_dict_session_store("session_cache_Maggot")
        }
 
        local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience="Maggot"})
@@ -89,7 +89,7 @@
 ```
 <br>
 
-* It is important to note that one session is managed per realm (here Maggot). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as it is its own session.
+* It is important to note that one session is managed per realm (here *session_cache_Maggot* for *Maggot* realm). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as it is its own session.
 
 <br>
 <br>
