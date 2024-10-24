@@ -195,7 +195,7 @@ end
 
 <br>
 
-* Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):
+* Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):
 
 ```json
 {
