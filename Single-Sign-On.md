@@ -1,5 +1,7 @@
-##### <b>trick</b>: just do a CTRL+click (on Windows and Linux) or CMD+click (on MacOS) on to open links in a new tab</font>
----
+##### **trick** : just do a CTRL+click (on Windows and Linux) or CMD+click (on MacOS) on to open links in a new tab
+
+<br>
+<br>
 
 ## Purpose
 
