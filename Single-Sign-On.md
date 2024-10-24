@@ -118,7 +118,7 @@
 
 <br>
 
-* We need to create a ***second client** to directly access the resources provided by the web API using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
+* We need to create a **second client** <b>to directly access the resources provided by the web API</b> using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
 
 * Creating and configuring a client in keycloak: the both 'direct access grants' and 'service accounts roles' are needed.
 <br>
