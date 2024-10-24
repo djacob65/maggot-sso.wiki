@@ -1,4 +1,4 @@
-<font size="-1"><b>trick</b>: just do a CTRL+click (on Windows and Linux) or CMD+click (on MacOS) on to open links in a new tab</font>
+<font size="-3"><b>trick</b>: just do a CTRL+click (on Windows and Linux) or CMD+click (on MacOS) on to open links in a new tab</font>
 ---
 
 ## Purpose
