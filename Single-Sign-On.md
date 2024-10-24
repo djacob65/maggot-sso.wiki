@@ -88,12 +88,12 @@
        ngx.header['Authorization'] = "Bearer " .. res.access_token
 ```
 <br>
->>>
-It is important to note that one session is managed per realm (here Maggot). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as it is its own session.
->>>
+
+* It is important to note that one session is managed per realm (here Maggot). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as it is its own session.
 
 <br>
 <br>
+
 * When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page.
 
 ![login](https://github.com/user-attachments/assets/ed8e6d45-9c0d-42d3-a9af-a4c2fec77b7e)
