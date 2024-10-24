@@ -89,13 +89,13 @@ the other <b>to directly access the resources provided by the web API</b> using 
 
 <br>
 
-* When you want to access the application's web page (here http://10.0.0.106), you are redirected to the keycloak login page.
+* When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page.
 
 ![login](https://github.com/user-attachments/assets/ed8e6d45-9c0d-42d3-a9af-a4c2fec77b7e)
 
 <br>
 
-* To log out, simply call the url http://10.0.0.106/logout and you will get the keycloak logout page.
+* To log out, simply call the url http://10.0.0.106/maggot/logout and you will get the keycloak logout page.
 
 ![logout](https://github.com/user-attachments/assets/c44149e2-672a-450d-bd29-fefa883a45ff)
 
