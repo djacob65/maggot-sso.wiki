@@ -110,12 +110,19 @@
 
 ### Access to resources provided by the web API using a web token
 
-* We have the following sequence diagram of the standard flow:
+** We have the following sequence diagram of the direct access flow:
+<br>
 ![flow2](https://github.com/user-attachments/assets/6f20f6ca-273d-4952-9fe5-e6279c23bb18)
 
 <br>
 
 * We need to create a ***second client** to directly access the resources provided by the web API using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT).
+
+* Creating and configuring a client in keycloak: the both 'direct access grants' and 'service accounts roles' are needed.
+<br>
+![api-client](https://github.com/user-attachments/assets/7d1354f9-c34d-4c79-b36f-00e35fe233d7)
+<br>
+
 
 
 
