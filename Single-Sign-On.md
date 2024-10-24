@@ -46,7 +46,7 @@
 
 * We have the following sequence diagram of the standard flow:
 
-![flow1](https://github.com/user-attachments/assets/d60d7c4b-50f9-4292-a49d-e6386c920f12)
+![flow1](https://github.com/user-attachments/assets/31a503af-2a65-47d9-a03a-a91fbd280c83)
 
 <br>
 
