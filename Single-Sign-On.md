@@ -103,6 +103,9 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 <br>
 
 * After authentication, we can retrieve the token within the Maggot application (or another one for that matter) in order to decode it to retrieve its [payload](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure). See [some examples of codes generated and explained with the help of chatGPT](https://chatgpt.com/share/671b4481-8b28-800e-85a3-fc8addb0ac64).
+
+<br>
+
 * To log out, simply call the url http://10.0.0.106/maggot/logout and you will get the keycloak logout page.
 
 <br>
