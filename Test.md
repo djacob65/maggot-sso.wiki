@@ -1,4 +1,4 @@
-```perl
+```python
 # Keycloak variables
 CLIENT_ID='api-maggot'
 CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
