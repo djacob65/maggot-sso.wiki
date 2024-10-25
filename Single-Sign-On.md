@@ -201,7 +201,7 @@ end
 
 <br>
 
-* Example of a payload of a [JWT](https://en.wikipedia.org/wiki/JSON_Web_Token):
+* Example of a payload of a [JWT](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure):
 
 ```json
 {
