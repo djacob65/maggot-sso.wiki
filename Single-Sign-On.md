@@ -2,7 +2,7 @@
 
 ## Purpose
 
-* Implement [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) authentication through a web application without modifying it.
+* Implement [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) authentication for a web application without modifying it.
 
 ## Method
 
