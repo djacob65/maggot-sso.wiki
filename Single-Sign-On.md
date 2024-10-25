@@ -61,33 +61,33 @@
 * The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
 
 ```lua
-       require("sessions_store")
-       local opts = {
-           redirect_uri_path = "/maggot/Maggot/redirect_uri",
-           discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
-           client_id = "maggot",
-           client_secret = "GUWHrrBXnJp3dtT3Nl15olqDgyxaGGx2",
-           scope = "openid email",
-           access_token_expires_leeway = 30,
-           renew_access_token_on_expiry = true,
-           redirect_uri_scheme = "http",
-           logout_path = "/maggot/logout",
-           revoke_tokens_on_logout = true,
-           redirect_after_logout_uri = "http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/logout?client_id=maggot",
-           redirect_after_logout_with_id_token_hint = false,
-           session_contents = {id_token=true, access_token=true},
-           session_store = shared_dict_session_store("session_cache_Maggot")
-       }
+require("sessions_store")
+local opts = {
+     redirect_uri_path = "/maggot/Maggot/redirect_uri",
+     discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
+     client_id = "maggot",
+     client_secret = "GUWHrrBXnJp3dtT3Nl15olqDgyxaGGx2",
+     scope = "openid email",
+     access_token_expires_leeway = 30,
+     renew_access_token_on_expiry = true,
+     redirect_uri_scheme = "http",
+     logout_path = "/maggot/logout",
+     revoke_tokens_on_logout = true,
+     redirect_after_logout_uri = "http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/logout?client_id=maggot",
+     redirect_after_logout_with_id_token_hint = false,
+     session_contents = {id_token=true, access_token=true},
+     session_store = shared_dict_session_store("session_cache_Maggot")
+}
 
-       local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience="Maggot"})
-       if ( err  or ( res.id_token.aud ~= opts.client_id ) ) then
-            ngx.status = 403
-            ngx.exit(ngx.HTTP_FORBIDDEN)
-       end
+local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience="Maggot"})
+if ( err  or ( res.id_token.aud ~= opts.client_id ) ) then
+     ngx.status = 403
+     ngx.exit(ngx.HTTP_FORBIDDEN)
+end
 
-       ngx.req.set_header("KC-Token", res.access_token)
-       ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
-       ngx.header['Authorization'] = "Bearer " .. res.access_token
+ngx.req.set_header("KC-Token", res.access_token)
+ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
+ngx.header['Authorization'] = "Bearer " .. res.access_token
 ```
 <br>
 
