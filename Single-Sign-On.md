@@ -80,7 +80,7 @@ local opts = {
 }
 
 local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience="Maggot"})
-if ( err  or ( res.id_token.aud ~= opts.client_id ) ) then
+if ( err  or ( res.id_token.azp ~= opts.client_id ) ) then
      ngx.status = 403
      ngx.exit(ngx.HTTP_FORBIDDEN)
 end
