@@ -161,7 +161,7 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 
 <br>
 
-* Example of API invoking in a bash script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
+* Example of calling of the API in a bash script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
 
 ```bash session
 # Keycloak variables
