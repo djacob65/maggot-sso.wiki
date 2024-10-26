@@ -93,8 +93,9 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 
 * The sequence diagram of the standard flow can be traced with the development module of your browser:
 
-![net1](https://github.com/user-attachments/assets/b634afe0-c5f3-44a3-99a6-a26cdd194100)
-![net2](https://github.com/user-attachments/assets/d03eb639-aebe-43d7-9ba6-1565e834fd19)
+![net1](https://github.com/user-attachments/assets/67ba0715-28d5-4c08-bd02-a25d813655f4)
+![net2](https://github.com/user-attachments/assets/07faed4a-761f-4c68-be5b-a89dd20320c1)
+
 
 * **Note**: It is important to highlight that a session is managed per realm (here *session_cache_realm1* for *Maggot* realm). This allows the realms to be isolated from each other. We can thus 1) either create another client dedicated to an application in the same realm, and in this case the connection is valid for all applications in the realm (role of SSO), 2) or create another realm with its own session. Connections for one realm do not interfere with another realm, as long as each realm  has its own session.
 
