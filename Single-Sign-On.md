@@ -102,8 +102,8 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 
 <br>
 
-* After authentication, we can retrieve the token within the Maggot application (or another one) to decode it to retrieve its [payload](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure). See [some examples of codes generated and explained with the help of chatGPT](https://chatgpt.com/share/671b4481-8b28-800e-85a3-fc8addb0ac64) or more specifically for the [django framework](https://stackoverflow.com/questions/62877088/how-to-decode-and-verify-simple-jwt-django-rest-framework-token).
-
+* After authentication, we can retrieve the token within the Maggot application (or another one) to decode it to retrieve its [payload](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure). 
+* See information related to certain programming languages : [PHP](https://medium.com/@selieshjksofficial/creating-and-managing-jwt-tokens-in-php-b6c1fc6c1b46), [Python](https://pyjwt.readthedocs.io/en/latest/usage.html#), [R](https://cloud.r-project.org/web/packages/jose/vignettes/jwt.html), [Javascript](https://medium.com/@feldjesus/how-to-decode-a-jwt-token-175305335024) or to certain frameworks: [PHP Symfony](https://symfony.com/bundles/LexikJWTAuthenticationBundle/current/2-data-customization.htm), [Django](https://stackoverflow.com/questions/62877088/how-to-decode-and-verify-simple-jwt-django-rest-framework-token).
 <br>
 
 * To log out, simply call the url http://10.0.0.106/maggot/logout and you will get the keycloak logout page.
