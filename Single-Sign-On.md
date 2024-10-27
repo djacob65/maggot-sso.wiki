@@ -132,14 +132,14 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 
 <br>
 
-* Creating and configuring a client in keycloak: the both 'direct access grants' and 'service accounts roles' are needed.
+* **keycloak**: Creating and configuring a client : the both 'direct access grants' and 'service accounts roles' are needed.
 <br>
 
 ![api-client](https://github.com/user-attachments/assets/7d1354f9-c34d-4c79-b36f-00e35fe233d7)
 
 <br>
 
-* The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
+* **nginx**: The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
 
 ```lua
        local opts = {
@@ -161,7 +161,7 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 
 <br>
 
-* **Calling the API** : example in a bash script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
+* **CLI** : Example in a bash script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
 
 ```bash session
 # Keycloak variables
