@@ -17,21 +17,19 @@
 
 ## Implementation
 
-* See an [online example](http://147.100.179.189/maggot)
-
-* In keycloak we need to create a realm (here *Maggot*):
+* **keycloak**: we need to create a realm (here *Maggot*):
 
 ![realm](https://github.com/user-attachments/assets/0be9f5ff-161d-49fe-8010-256e2be799d8)
 
 <br>
 
-* to which we add roles (here *admin* and *users*) :
+* **keycloak**: to which we add roles (here *admin* and *users*) :
 
 ![realm-roles](https://github.com/user-attachments/assets/37f56d35-5a29-44af-b448-13b4da1f9ac9)
 
 <br>
 
-* Then at least one user to whom we associate a role (here *users*):
+* **keycloak**: Then at least one user to whom we associate a role (here *users*):
 
 ![user](https://github.com/user-attachments/assets/1c5cf5eb-fcd1-43a1-bab6-d30af05f4ddf)
 
@@ -52,13 +50,13 @@
 
 <br>
 
-* Creating and configuring a client in keycloak: only the standard flow needs to be specified to make redirections
+* **keycloak**: Creating and configuring a client : only the standard flow needs to be specified to make redirections
 
 ![client](https://github.com/user-attachments/assets/b833c158-afef-4fd6-a357-655509c38eec)
 
 <br>
 
-* The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
+* **nginx**: The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
 
 ```lua
 require("sessions_store")
@@ -91,7 +89,7 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 ```
 <br>
 
-* The sequence diagram of the standard flow can be traced with the development module of your browser:
+* **User's web browser**: The sequence diagram of the standard flow can be traced with the development module of your browser:
 
 ![net1](https://github.com/user-attachments/assets/67ba0715-28d5-4c08-bd02-a25d813655f4)
 ![net2](https://github.com/user-attachments/assets/07faed4a-761f-4c68-be5b-a89dd20320c1)
@@ -102,9 +100,11 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 <br>
 <br>
 
-* When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page.
+* **User's web browser**: When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page.
 
 ![login](https://github.com/user-attachments/assets/ed8e6d45-9c0d-42d3-a9af-a4c2fec77b7e)
+
+* See an [online example](http://147.100.179.189/maggot)
 
 <br>
 
@@ -112,7 +112,7 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 * See information related to certain programming languages : [PHP](https://medium.com/@selieshjksofficial/creating-and-managing-jwt-tokens-in-php-b6c1fc6c1b46), [Python](https://pyjwt.readthedocs.io/en/latest/usage.html#), [R](https://cloud.r-project.org/web/packages/jose/vignettes/jwt.html), [Javascript](https://medium.com/@feldjesus/how-to-decode-a-jwt-token-175305335024) or to certain frameworks: [PHP Symfony](https://symfony.com/bundles/LexikJWTAuthenticationBundle/current/2-data-customization.htm), [Django](https://stackoverflow.com/questions/62877088/how-to-decode-and-verify-simple-jwt-django-rest-framework-token).
 <br>
 
-* To log out, simply call the url http://10.0.0.106/maggot/logout and you will get the keycloak logout page.
+* **User's web browser**: To log out, simply call the url http://10.0.0.106/maggot/logout and you will get the keycloak logout page.
 
 <br>
 
