@@ -38,6 +38,10 @@
 ![user](https://github.com/user-attachments/assets/1c5cf5eb-fcd1-43a1-bab6-d30af05f4ddf)
 
 <br>
+
+* For an online help : [Keycloak – Create Realm, Client, Roles, and User](https://www.geeksforgeeks.org/keycloak-create-realm-client-roles-and-user/)
+
+<br>
 <br>
 
 ### Authenticate users who want to access the web application
