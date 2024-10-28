@@ -25,7 +25,9 @@
 
 <br>
 
-* **keycloak**: to which we add roles (here *admin* and *users*) :
+* **keycloak**: to which we add **roles**(*) (here *admin* and *users*) :
+
+(*) *An object of type role can identify a type or category of user, a function, etc.*
 
 ![realm-roles](https://github.com/user-attachments/assets/37f56d35-5a29-44af-b448-13b4da1f9ac9)
 
