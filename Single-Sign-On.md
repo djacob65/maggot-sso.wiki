@@ -264,9 +264,9 @@ end
 
 ## TODO
 
-* [How to Connect to an External Identity Provider Using OIDC](https://documentation.cloud-iam.com/resources/keycloak-authentications/identity-provider-oidc.html)
-* [How to Connect to an External Identity Provider Using SAML](https://www.ibm.com/docs/en/manta-data-lineage?topic=management-how-connect-external-identity-provider-using-saml)
-* 
+* [How to Connect to an External Identity Provider Using OIDC](https://documentation.cloud-iam.com/resources/keycloak-authentications/identity-provider-oidc.html) - [Ref Doc](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/oidc.html)
+* [How to Connect to an External Identity Provider Using SAML](https://www.ibm.com/docs/en/manta-data-lineage?topic=management-how-connect-external-identity-provider-using-saml) - [Ref Doc](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/saml.html)
+
 <br>
 <br>
 
