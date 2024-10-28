@@ -17,7 +17,9 @@
 
 ## Implementation
 
-* **keycloak**: we need to create a realm (here *Maggot*):
+* **keycloak**: we need to create a **realm**(*) (here *Maggot*):
+
+(*) *A realm is a space where you manage objects, including users, applications, roles, and groups. A user belongs to and logs into a realm. One Keycloak deployment can define, store, and manage as many realms as there is space for in the database*
 
 ![realm](https://github.com/user-attachments/assets/0be9f5ff-161d-49fe-8010-256e2be799d8)
 
