@@ -33,7 +33,7 @@
 
 <br>
 
-* **keycloak**: Then at least one user to whom we associate a role (here *users*):
+* **keycloak**: Then at least one **user** to whom we associate a role (here *users*):
 
 ![user](https://github.com/user-attachments/assets/1c5cf5eb-fcd1-43a1-bab6-d30af05f4ddf)
 
