@@ -42,7 +42,6 @@
 
 * We need to create **first client**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*
 
->>>
 (*) *Clients are entities that can request Keycloak to authenticate a user. Most often, clients are applications and services that want to use Keycloak to secure themselves and provide a single sign-on solution. Clients can also be entities that just want to request identity information or an access token so that they can securely invoke other services on the network that are secured by Keycloak.*
 >>>
 
@@ -55,6 +54,20 @@
 * **keycloak**: Creating and configuring a client : only the standard flow needs to be specified to make redirections
 
 ![client](https://github.com/user-attachments/assets/b833c158-afef-4fd6-a357-655509c38eec)
+
+<br>
+
+* **keycloak**: We then create two **roles**(*) directly attached to the client
+
+(*) *These roles are specific to individual client applications within the realm. Each client can have its own set of roles that define access permissions specific to that application.*
+
+![client_roles](https://github.com/user-attachments/assets/b26f7054-2901-4828-b3cf-60ba068337d1)
+
+<br>
+
+* **keycloak**: We then assign one of the roles to the previously created user.
+
+![user_roles](https://github.com/user-attachments/assets/c13b9f09-f1ab-44d9-876d-fc4289e6c879)
 
 <br>
 
