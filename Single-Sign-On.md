@@ -154,6 +154,10 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 
 <br>
 
+* **Note**: In the same way as for the previous client, we create roles directly attached to the client and then assign one of the roles to the user.
+
+<br>
+
 * **nginx**: The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
 
 ```lua
