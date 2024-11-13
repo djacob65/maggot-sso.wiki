@@ -250,12 +250,29 @@ end
       "default-roles-maggot"
     ]
   },
+  "realm_access": {
+    "roles": [
+      "offline_access",
+      "uma_authorization",
+      "default-roles-maggot"
+    ]
+  },
   "resource_access": {
+    "api-maggot": {
+      "roles": [
+        "team1"
+      ]
+    },
     "account": {
       "roles": [
         "manage-account",
         "manage-account-links",
         "view-profile"
+      ]
+    },
+    "maggot": {
+      "roles": [
+        "team1"
       ]
     }
   },
