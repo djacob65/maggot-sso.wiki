@@ -241,15 +241,8 @@ end
   "sid": "78b62332-463f-4271-a40f-b38e91546260",
   "acr": "1",
   "allowed-origins": [
-    "http://10.0.0.106"
+    "*"
   ],
-  "realm_access": {
-    "roles": [
-      "offline_access",
-      "uma_authorization",
-      "default-roles-maggot"
-    ]
-  },
   "realm_access": {
     "roles": [
       "offline_access",
