@@ -25,11 +25,11 @@
 
 <br>
 
-* **keycloak**: to which we add **roles**(*) (here *admin* and *users*) :
+* We also need to create a user
 
 (*) *An object of type role can identify a type or category of user, a function, etc.*
 
-![realm-roles](https://github.com/user-attachments/assets/37f56d35-5a29-44af-b448-13b4da1f9ac9)
+![user](https://github.com/user-attachments/assets/9c130c9b-3f0e-423c-8d99-f36ca62277b0)
 
 <br>
 
