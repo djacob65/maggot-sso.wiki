@@ -57,7 +57,7 @@
 
 <br>
 
-* **keycloak**: We then create two **roles**(*) directly attached to the client
+* **keycloak**: We then create some **roles**(*) directly attached to the client
 
 (*) *These roles are specific to individual client applications within the realm. Each client can have its own set of roles that define access permissions specific to that application.*
 
