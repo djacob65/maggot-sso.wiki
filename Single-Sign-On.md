@@ -115,7 +115,7 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
 <br>
 <br>
 
-* **User's web browser**: When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page (assuming you have chosen the ***maggot*** theme in the realm configuration regarding the ***login*** function
+* **User's web browser**: When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page (assuming you have chosen the ***maggot*** theme in the realm configuration regarding the ***login*** function (see [How to customize the login page](https://www.baeldung.com/keycloak-custom-login-page))
 
 ![maggot-login](https://github.com/user-attachments/assets/35b1bff9-7e24-425b-882b-b4305a9a5711)
 
