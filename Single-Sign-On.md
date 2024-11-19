@@ -6,7 +6,7 @@
 
 <br>
 
-## Method
+## Implementation
 
 * We use [OpenID Connect](https://openid.net/developers/how-connect-works/) (OIDC) authentication mechanism which is a thin layer that sits on top of [OAuth 2.0](https://en.wikipedia.org/wiki/OAuth), with [Keycloak](https://www.keycloak.org/) as the *identity provider* ([IdP](https://en.wikipedia.org/wiki/Identity_provider)), and [OpenResty](https://openresty.org/en/) as the *relying party* ([RP](https://en.wikipedia.org/wiki/Relying_party))
 
@@ -25,7 +25,7 @@
 
 <br>
 
-## Implementation / Configuration
+## Configuration
 
 * **keycloak**: we need to create a **realm**(*) (here *Maggot*):
 
