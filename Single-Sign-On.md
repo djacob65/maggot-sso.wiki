@@ -15,7 +15,13 @@
     * [Keycloak](https://www.keycloak.org/) is the Authentication Provider (*Identity Provider*).
     * [Nginx](https://nginx.org/en/), with the right configuration, can act as an *OAuth2 Proxy* to interact with Keycloak, validate tokens, and enforce access control rules on backend APIs or applications.
 
-## Implementation
+## Installation
+
+* See source code : https://github.com/djacob65/maggot-sso
+
+<br>
+
+## Implementation / Configuration
 
 * **keycloak**: we need to create a **realm**(*) (here *Maggot*):
 
