@@ -4,6 +4,8 @@
 
 * Implement [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) authentication for a web application without modifying it.
 
+<br>
+
 ## Method
 
 * We use [OpenID Connect](https://openid.net/developers/how-connect-works/) (OIDC) authentication mechanism which is a thin layer that sits on top of [OAuth 2.0](https://en.wikipedia.org/wiki/OAuth), with [Keycloak](https://www.keycloak.org/) as the *identity provider* ([IdP](https://en.wikipedia.org/wiki/Identity_provider)), and [OpenResty](https://openresty.org/en/) as the *relying party* ([RP](https://en.wikipedia.org/wiki/Relying_party))
@@ -14,6 +16,8 @@
 
     * [Keycloak](https://www.keycloak.org/) is the Authentication Provider (*Identity Provider*).
     * [Nginx](https://nginx.org/en/), with the right configuration, can act as an *OAuth2 Proxy* to interact with Keycloak, validate tokens, and enforce access control rules on backend APIs or applications.
+
+<br>
 
 ## Installation
 
