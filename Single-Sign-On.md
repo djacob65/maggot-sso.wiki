@@ -110,9 +110,7 @@ if err then
      ngx.exit(ngx.HTTP_FORBIDDEN)
 end
 
-ngx.req.set_header("KC-Token", res.access_token)
 ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
-ngx.header['Authorization'] = "Bearer " .. res.access_token
 ```
 <br>
 
@@ -186,8 +184,6 @@ ngx.header['Authorization'] = "Bearer " .. res.access_token
            ngx.status = 403
            ngx.exit(ngx.HTTP_FORBIDDEN)
         end
-
-        ngx.req.set_header("X-Token", res.access_token)
 ```
 
 <br>
