@@ -295,6 +295,7 @@ end
 * [How to Connect to an External Identity Provider Using SAML](https://www.ibm.com/docs/en/manta-data-lineage?topic=management-how-connect-external-identity-provider-using-saml) - [Ref Doc](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/saml.html)
 
 <br>
+
 * Service Ariane : [Authentification unique et sécurisée pour les applications web](https://ariane.inrae.fr/block?id=ariane_sc_cat_item&sys_id=5c4c1b7a37d002006da398a543990ed2)
 
 <br>
