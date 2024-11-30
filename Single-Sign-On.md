@@ -190,7 +190,7 @@ ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
 
 * **CLI** : Example of a bash script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
 
-```console
+```python
 # Keycloak variables
 CLIENT_ID='api-maggot'
 CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
