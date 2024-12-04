@@ -129,7 +129,7 @@ ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
 
 ![maggot-login](https://github.com/user-attachments/assets/a64a5a6f-2154-49c7-80e1-0661b48aef7f)
 
-* See an [online example](http://147.100.179.189/maggot)
+* See an [online example](https://wapnmr.fr/maggot)
 
 <br>
 
