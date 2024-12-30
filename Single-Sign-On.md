@@ -111,6 +111,7 @@ if err then
 end
 
 ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
+ngx.req.set_header("IP_NAME", "KEYCLOAK")
 ```
 <br>
 
