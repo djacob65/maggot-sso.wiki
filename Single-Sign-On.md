@@ -88,7 +88,7 @@
 ```lua
 require("sessions_store")
 local opts = {
-     redirect_uri_path = "/maggot/Maggot/redirect_uri",
+     redirect_uri = "http://10.0.0.106/maggot/Maggot/redirect_uri",
      discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
      client_id = "maggot",
      client_secret = "GUWHrrBXnJp3dtT3Nl15olqDgyxaGGx2",
@@ -110,6 +110,8 @@ if err then
      ngx.exit(ngx.HTTP_FORBIDDEN)
 end
 
+local token = require("cjson").encode(res.id_token)
+ngx.req.set_header("ID_Token", token)
 ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
 ngx.req.set_header("IP_NAME", "KEYCLOAK")
 ```
