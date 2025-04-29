@@ -22,6 +22,72 @@ In this approach:
 * The external Identity Provider manages the authentication attributes (i.e. associated with OIDC scopes)
 * The local Identity Provider (Keycloak) manages access and therefore must set the authorization attributes specific to each user (groups, roles and other entities). Keycloak acts as multiple identity providers in a single domain.
 
+![image](https://github.com/user-attachments/assets/7fa6b4e0-ccdb-4fa1-b2f2-14df9ee0c40e)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/4cef3e0d-3744-4fd2-9a3e-c2291da33e69)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/5dc68463-233a-44f3-a1c9-47e6719d9c00)
+
+![image](https://github.com/user-attachments/assets/d86e5df7-9932-44ee-8787-6692b1501658)
+
+![image](https://github.com/user-attachments/assets/693bfa76-d0a2-41a8-8f38-cf9bb87a2cb0)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/9c017c5e-b862-40c8-ad26-083909a19f62)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/11b9a366-466b-4f0f-9200-58a2b1b5a79e)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/3a7ba7a0-8907-4719-94a6-1b9b6b20a726)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/5c582dd7-c37c-4adb-84a7-e7493aa80a4f)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/cd830c78-c79b-4334-af68-f3f4d03273e5)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/ea55d051-ec35-4a75-baff-1a7018008033)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/fe984054-43ba-4192-90f4-640fee0c2cc5)
+
+<br>
+
+* bla bla bla ...
+
+![image](https://github.com/user-attachments/assets/268761ac-4b99-48e5-8d63-aa4bbdcf4639)
+
 <br><br>
 
 ### LDAP INRAE (preproduction) as a unique Identity provider
