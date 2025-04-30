@@ -1,6 +1,6 @@
 ## Purpose
 
-* Implement [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) authentication by integrating an external LDAP-based identity provider. Example with INRAE ​​pre-production.
+* Implement a [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) solution for authentication by integrating an external LDAP-based identity provider. Example with INRAE ​​pre-production.
 
 <br>
 
@@ -28,57 +28,57 @@ In this approach:
 
 * **keycloak** : First step, we add an Identity Provider of type "**_OpenID Connect v1.0_**" and we give it a name, here "**_INRAE Preprod_**".
 
-![image](https://github.com/user-attachments/assets/4cef3e0d-3744-4fd2-9a3e-c2291da33e69)
+![image](https://github.com/user-attachments/assets/4c73c336-2496-4fb8-a7a7-ff338597d5a2)
 
 <br>
 
 * **keycloak** : Then we parametrize as follow :
 
-![image](https://github.com/user-attachments/assets/7fb95bfe-8020-4846-a214-b3fdd378fa78)
-![image](https://github.com/user-attachments/assets/d86e5df7-9932-44ee-8787-6692b1501658)
-![image](https://github.com/user-attachments/assets/693bfa76-d0a2-41a8-8f38-cf9bb87a2cb0)
+![image](https://github.com/user-attachments/assets/bd1c5e46-13d9-4a6a-93c2-c1ab9ec5972e)
+![image](https://github.com/user-attachments/assets/35d349c2-0255-4eb8-b249-1577fbe245cd)
+![image](https://github.com/user-attachments/assets/5eecd89c-a801-4be3-910b-4308bc942afe)
 
 <br>
 
 * **keycloak** : If not done we add a valid redirect URL to the '**_maggot_**' client 
 
-![image](https://github.com/user-attachments/assets/9c017c5e-b862-40c8-ad26-083909a19f62)
+![image](https://github.com/user-attachments/assets/3141a578-0d6a-4f33-a444-0d7135a02bfc)
 
 <br>
 
-* **nginx** : In the configuration file **_nginx_ssl.conf_** must correspond to the information to be put in the HTTP header. In particular the Identifier Provider Name as **_KEYCLOAK_** and also the access token.
+* **nginx** :  In the configuration file **_nginx_ssl.conf_** information to be put in the HTTP header must be defined. This includes the Identifier Provider Name as **_KEYCLOAK_** and also the access token.
 
-![image](https://github.com/user-attachments/assets/5c582dd7-c37c-4adb-84a7-e7493aa80a4f)
+![image](https://github.com/user-attachments/assets/f1bd2f35-3cd1-4f0d-9280-40c476ddc33f)
 
 <br>
 
-* **Maggot** : In the configuration file **_web/inc/config/config.inc_** must match the name of the admin group in the **_ADMINGROUP_** variable. This is to determine which keycloak role gives access in administrator mode.
+* **Maggot** : In the configuration file **_web/inc/config/config.inc_** the admin group must be defined in the **_ADMINGROUP_** variable. This is to determine which keycloak role gives access in administrator mode.
 
-![image](https://github.com/user-attachments/assets/28436c76-48e4-4cf8-8a52-88dd3b889f04)
+![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
 
 <br>
 
 * Once the configuration is complete, we can restart all dockers. An overview of the authentication/authorization process is given below:
 
-![image](https://github.com/user-attachments/assets/11b9a366-466b-4f0f-9200-58a2b1b5a79e)
+![image](https://github.com/user-attachments/assets/d7d35129-332d-49f5-a879-60e79e09a9c7)
 
 <br>
 
 * Header information (defined in the nginx configuration file) is provided to Maggot to determine access rights, primarily based on the role set in the keycloak configuration.
 
-![image](https://github.com/user-attachments/assets/cd830c78-c79b-4334-af68-f3f4d03273e5)
+![image](https://github.com/user-attachments/assets/9c2bc1a6-3e2a-401b-bcee-1af6136fd3ab)
 
 <br>
 
-* Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the DEBUG option has been set to 1 in the Maggot configuration.
+* Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the **_DEV_** option has been set to 1 in the Maggot configuration file (**_web/inc/config/config.inc_**).
 
-![image](https://github.com/user-attachments/assets/fe984054-43ba-4192-90f4-640fee0c2cc5)
+![image](https://github.com/user-attachments/assets/07d547fe-8e3a-40c2-a600-ddc924c10291)
 
 <br>
 
 * When connecting via the external identity provider, the user was created in the Keycloak database if it didn't already exist. However, at this point, no role was assigned to it. This is why the information in parentheses remained empty. If, for example, we assign the 'admin' role to this newly created user, then we can retrieve this information from the token, which will be used by Maggot to set access rights.
 
-![image](https://github.com/user-attachments/assets/268761ac-4b99-48e5-8d63-aa4bbdcf4639)
+![image](https://github.com/user-attachments/assets/bab0dca6-9129-4f58-98e7-b59cf33afa6d)
 
 <br><br>
 
