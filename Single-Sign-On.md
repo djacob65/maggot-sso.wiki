@@ -110,8 +110,6 @@ if err then
      ngx.exit(ngx.HTTP_FORBIDDEN)
 end
 
-local token = require("cjson").encode(res.id_token)
-ngx.req.set_header("ID_Token", token)
 ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
 ngx.req.set_header("IP_NAME", "KEYCLOAK")
 ```
