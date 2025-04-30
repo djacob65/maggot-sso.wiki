@@ -95,7 +95,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <hr>
 
-### LDAP INRAE (preproduction) as a unique Identity provider
+### LDAP INRAE (preproduction) as a unique Identity provider (to finish ...)
 
 * based on [LemonLDAP](https://lemonldap-ng.org/documentation/latest/)
 
@@ -104,6 +104,44 @@ In this approach, the external Identity Provider
 * manages access and therefore must set the authorization attributes specific to each user (i.e. groups, roles and other entities; e.g. supannEntiteAffectation scope)
 
 * manages the authentication attributes (i.e. associated with OIDC scopes) 
+
+You need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl_inrae.conf_**
+
+```shell
+# NGINX configuration file
+NGINX_CONF=nginx_ssl_inrae.conf 
+```
+
+* **_nginx_** : In the nginx configuration file (**_nginx_ssl_inrae.conf-**) 
+    * **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IP
+    * information to be put in the HTTP header must be defined. This includes the **_Identifier Provider Name_** as **_INRAE_PREPROD_** and also the access token.
+
+![image](https://github.com/user-attachments/assets/713d04ac-4bca-42e5-adf6-d5f29b4bb303)
+
+<br>
+
+* **_Maggot_** : In the configuration file **_web/inc/config/config.inc_** 
+    * the admin group must be defined in the **_ADMINGROUP_** variable. 
+    * the AUTH_IP array ...
+    * the ADMINUSERS variable ...
+
+![image](https://github.com/user-attachments/assets/c43e89ba-0910-4810-85e0-fbe3f7745e0e)
+
+* Once the configuration is complete, we can restart all dockers. An overview of the authentication process is given below:
+
+![image](https://github.com/user-attachments/assets/674a6ec0-8538-48e5-8c57-571262b1fcbf)
+
+<br>
+
+* Header information (defined in the nginx configuration file) is provided to Maggot to determine authentication rights, primarily based on some attributes provided by the external IP.
+
+![image](https://github.com/user-attachments/assets/2e37d349-6161-41e5-963f-0b4b77e07051)
+
+<br>
+
+* Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the **_DEV_** option has been set to 1 in the Maggot configuration file (**_web/inc/config/config.inc_**).
+
+![image](https://github.com/user-attachments/assets/67f8866b-3d9e-4d2d-9337-6e1167386f59)
 
 <br><br>
 
@@ -115,6 +153,23 @@ In this approach, the external Identity Provider
 #### INRAE
 
 * Ariane Service: [Single and secure authentication for web applications](https://ariane.inrae.fr/block?id=ariane_sc_cat_item&sys_id=5c4c1b7a37d002006da398a543990ed2)
+
+* Technical documentation : https://am.wiki.inrae.fr/doku.php?id=public:corpus:protocole:oidc:informationtechnique:start
+
+* List of attributes : https://test-oidc.recette.inrae.fr/prod/
+
+#### LemonLDAP
+
+* https://lemonldap-ng.org/documentation/latest/presentation.html
+* https://blog.raspot.in/fr/blog/installation-et-configuration-de-base-de-la-solution-sso-lemonldap-ng
+
+#### Openresty / lua
+
+* https://github.com/zmartzone/lua-resty-openidc/blob/master/lib/resty/openidc.lua
+* https://github.com/bungle/lua-resty-session/blob/master/lib/resty/session.lua
+* https://github.com/ledgetech/lua-resty-http/blob/master/lib/resty/http.lua
+
+
 
 
 
