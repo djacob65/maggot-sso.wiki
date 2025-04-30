@@ -28,11 +28,11 @@ In this approach:
 * The local Identity Provider (Keycloak) manages access and therefore must set the authorization attributes specific to each user (groups, roles and other entities). Keycloak acts as multiple identity providers in a single domain.
 
 
-You need to edit the [run](../../blob/main/run) file, then put the IP_ext at zero
+You need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl.conf_**
 
 ```shell
-# External Identity Provider ?
-IP_EXT=0
+# NGINX configuration file
+NGINX_CONF=nginx_ssl.conf 
 ```
 
 <br>
