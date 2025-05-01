@@ -4,7 +4,7 @@
 
 <br>
 
-**Note** : We assume you have an internet domain name that can be found with a DNS lookup. Likewise, we assume that you have up-to-date SSL certificates corresponding to your internet domain name.
+**Note** : We assume we have an internet domain name that can be found with a DNS lookup. Likewise, we assume that we have up-to-date SSL certificates corresponding to our internet domain name.
 
 <br>
 
@@ -14,7 +14,7 @@
 
 * There are two ways to implement authentication based on an external identity provider: either we use a local identity provider to which we connect another external identity provider, or we use only the external identity provider.
 
-* You need to edit the [run](../../blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
+* We need to edit the [run](../../blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
 
 <br>
 
@@ -28,7 +28,7 @@ In this approach:
 * The local Identity Provider (Keycloak) manages access and therefore must set the authorization attributes specific to each user (groups, roles and other entities). Keycloak acts as multiple identity providers in a single domain.
 
 
-You need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl.conf_**
+We need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl.conf_**
 
 ```shell
 # NGINX configuration file
@@ -99,13 +99,13 @@ NGINX_CONF=nginx_ssl.conf
 
 * based on [LemonLDAP](https://lemonldap-ng.org/documentation/latest/)
 
-In this approach, the external Identity Provider 
+In this approach, we do not need keycloak. Indeed the external Identity Provider (IP) :
 
 * manages access and therefore must set the authorization attributes specific to each user (i.e. groups, roles and other entities; e.g. supannEntiteAffectation scope)
 
 * manages the authentication attributes (i.e. associated with OIDC scopes) 
 
-You need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl_inrae.conf_**
+We need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl_inrae.conf_**
 
 ```shell
 # NGINX configuration file
@@ -114,7 +114,7 @@ NGINX_CONF=nginx_ssl_inrae.conf
 
 * **_nginx_** : In the nginx configuration file (**_nginx_ssl_inrae.conf-**) 
     * **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IP
-    * information to be put in the HTTP header must be defined. This includes the **_Identifier Provider Name_** as **_INRAE_PREPROD_** and also the access token.
+    * information to be put in the HTTP header must be defined. This includes the **_IP Name_** as **_INRAE_PREPROD_** and also the access token.
 
 ![image](https://github.com/user-attachments/assets/713d04ac-4bca-42e5-adf6-d5f29b4bb303)
 
@@ -122,12 +122,15 @@ NGINX_CONF=nginx_ssl_inrae.conf
 
 * **_Maggot_** : In the configuration file **_web/inc/config/config.inc_** 
     * the admin group must be defined in the **_ADMINGROUP_** variable. 
-    * the AUTH_IP array ...
-    * the ADMINUSERS variable ...
+    * the **_AUTH_IP_** array must have an entry for each IP name, e.g "INRAE_PREPROD". This is because the access token only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IP name, we need to define
+          1) the oauth2-compliant 'userinfo' URL,
+          2) the scope allowing us to retrieve certain information on which we will define access permissions,
+          3) and possibly an item restricting access, e.g the INRAE unit number.
+    * the **_ADMINUSERS_** array defines the list of users having the admin rights. Indeed, unlike the previous scenario where Keycloak allows us to define a specific role corresponding to that of administrator, this possibility is not offered with an external IP address. Only information concerning the location and administrative assignment of users is returned to us.
 
 ![image](https://github.com/user-attachments/assets/c43e89ba-0910-4810-85e0-fbe3f7745e0e)
 
-* Once the configuration is complete, we can restart all dockers. An overview of the authentication process is given below:
+* Once the configuration is complete, we must restart all dockers. An overview of the authentication process is given below:
 
 ![image](https://github.com/user-attachments/assets/674a6ec0-8538-48e5-8c57-571262b1fcbf)
 
