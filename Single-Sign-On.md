@@ -50,7 +50,7 @@
 <br>
 <br>
 
-### Authenticate users who want to access the web application
+### 1 - Authenticate users who want to access the web application
 
 * We need to create **first client**(*), <b>to authenticate users who want to access the web application</b>, involving a redirect to the *identity provider*
 
@@ -148,7 +148,7 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 <br>
 <br>
 
-### Access to resources provided by the web API using a web token
+### 2 - Access to resources provided by the web API using a web token
 
 * We need to create a **second client** <b>to directly access the resources provided by the web API</b> using a [JSON Web Token](https://en.wikipedia.org/wiki/JSON_Web_Token) (JWT). We have the following sequence diagram of the direct access flow:
 
