@@ -48,8 +48,6 @@ NGINX_CONF=nginx_ssl.conf
 * **keycloak** : Then we parametrize as follow :
 
 ![image](https://github.com/user-attachments/assets/bd1c5e46-13d9-4a6a-93c2-c1ab9ec5972e)
-![image](https://github.com/user-attachments/assets/35d349c2-0255-4eb8-b249-1577fbe245cd)
-![image](https://github.com/user-attachments/assets/5eecd89c-a801-4be3-910b-4308bc942afe)
 
 <br>
 
