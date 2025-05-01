@@ -4,7 +4,7 @@
 
 <br>
 
-**Note** : We assume we have an internet domain name that can be found with a DNS lookup. Likewise, we assume that we have up-to-date SSL certificates corresponding to our internet domain name.
+**Note** : We assume we have an internet domain name that can be found with a DNS lookup. Likewise, we assume that we have up-to-date SSL certificates corresponding to our internet domain name (see [getssl](../tree/main/getssl)).
 
 <br>
 
@@ -12,21 +12,23 @@
 
 * Regarding the choice of software (Nginx and Keycloak) as well as a large part of their configuration, we will rely almost entirely on the elements described in the previous wiki page. In the remainder of this document, only additions or modifications to the configuration will be discussed.
 
-* There are two ways to implement authentication based on an external identity provider: either we use a local identity provider to which we connect another external identity provider, or we use only the external identity provider.
-
 * We need to edit the [run](../blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
+
+* There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP.
 
 <br>
 
 <hr>
 
-### LDAP INRAE ​​(pre-production) connected as an external identity provider
+### 1 - LDAP INRAE ​​(pre-production) connected to an external Identity Provider
 
 In this approach:
 
+* Keycloak acts as an Identity Broker i.e. it acts as an intermediary between the user and the Identity Provider. This allows Keycloak to integrate federated authentication.
 * The external Identity Provider manages the authentication attributes (i.e. associated with OIDC scopes)
-* The local Identity Provider (Keycloak) manages access and therefore must set the authorization attributes specific to each user (groups, roles and other entities). Keycloak acts as multiple identity providers in a single domain.
+* The local Identity Broker (Keycloak) allows us to set the authorization attributes specific to each user (groups, roles and other entities).
 
+<br>
 
 We need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl.conf_**
 
@@ -57,7 +59,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <br>
 
-* **nginx** :  In the configuration file **_nginx_ssl.conf_** information to be put in the HTTP header must be defined. This includes the Identifier Provider Name as **_KEYCLOAK_** and also the access token.
+* **nginx** :  In the configuration file **_nginx_ssl.conf_** information to be put in the HTTP header must be defined. This includes the _IP Name_ as **_KEYCLOAK_** and also the access token.
 
 ![image](https://github.com/user-attachments/assets/f1bd2f35-3cd1-4f0d-9280-40c476ddc33f)
 
@@ -69,7 +71,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <br>
 
-* Once the configuration is complete, we can restart all dockers. An overview of the authentication/authorization process is given below:
+* Once the configuration is complete, we must restart all dockers. An overview of the authentication/authorization process is given below:
 
 ![image](https://github.com/user-attachments/assets/d7d35129-332d-49f5-a879-60e79e09a9c7)
 
@@ -95,7 +97,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <hr>
 
-### LDAP INRAE (preproduction) as a unique Identity provider
+### 2 - LDAP INRAE (preproduction) as a unique Identity provider
 
 * based on [LemonLDAP](https://lemonldap-ng.org/documentation/latest/)
 
@@ -105,6 +107,8 @@ In this approach, we do not need keycloak. Indeed the external Identity Provider
 
 * manages the authentication attributes (i.e. associated with OIDC scopes) 
 
+<br>
+
 We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl_inrae.conf_**
 
 ```shell
@@ -112,8 +116,11 @@ We need to edit the [run](../blob/main/run) file, then choose the right nginx co
 NGINX_CONF=nginx_ssl_inrae.conf 
 ```
 
-* **_nginx_** : In the nginx configuration file (**_nginx_ssl_inrae.conf-**) 
+<br>
+
+* **_nginx_** : In the nginx configuration file (**_nginx_ssl_inrae.conf_**) 
     * **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IP
+    * The **_scope_** field, besides standard scopes like '_openid_', '_profile_' and '_email_' can contain other specific scopes, e.g '_supannEntiteAffectattion_' that allows us to retrieve administrative affectation information.
     * information to be put in the HTTP header must be defined. This includes the **_IP Name_** as **_INRAE_PREPROD_** and also the access token.
 
 ![image](https://github.com/user-attachments/assets/713d04ac-4bca-42e5-adf6-d5f29b4bb303)
@@ -122,7 +129,7 @@ NGINX_CONF=nginx_ssl_inrae.conf
 
 * **_Maggot_** : In the configuration file **_web/inc/config/config.inc_** 
     * the admin group must be defined in the **_ADMINGROUP_** variable. 
-    * the **_AUTH_IP_** array must have an entry for each IP name, e.g "INRAE_PREPROD". This is because the access token only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IP name, we need to define
+    * the **_AUTH_IP_** array must have an entry for each IP name, e.g "INRAE_PREPROD". This is because the access token returned by LemonLDAP only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IP name, we need to define
           1) the oauth2-compliant 'userinfo' URL,
           2) the scope allowing us to retrieve certain information on which we will define access permissions,
           3) and possibly an item restricting access, e.g the INRAE unit number.
@@ -166,7 +173,7 @@ NGINX_CONF=nginx_ssl_inrae.conf
 * https://lemonldap-ng.org/documentation/latest/presentation.html
 * https://blog.raspot.in/fr/blog/installation-et-configuration-de-base-de-la-solution-sso-lemonldap-ng
 
-#### Openresty / lua
+#### Nginx / lua
 
 * https://github.com/openresty/lua-nginx-module
 * https://github.com/zmartzone/lua-resty-openidc
