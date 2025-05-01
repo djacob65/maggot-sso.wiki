@@ -95,7 +95,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <hr>
 
-### LDAP INRAE (preproduction) as a unique Identity provider (to finish ...)
+### LDAP INRAE (preproduction) as a unique Identity provider
 
 * based on [LemonLDAP](https://lemonldap-ng.org/documentation/latest/)
 
