@@ -115,6 +115,12 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 ```
 <br>
 
+* **Maggot** : In the configuration file **_web/inc/config/config.inc_** the admin group must be defined in the **_ADMINGROUP_** variable. This is to determine which keycloak role gives access in administrator mode.
+
+![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
+
+<br>
+
 * **User's web browser**: The sequence diagram of the standard flow can be traced with the development module of your browser:
 
 ![net1](https://github.com/user-attachments/assets/67ba0715-28d5-4c08-bd02-a25d813655f4)
