@@ -105,7 +105,7 @@ In this approach, we do not need keycloak. Indeed the external Identity Provider
 
 * manages the authentication attributes (i.e. associated with OIDC scopes) 
 
-We need to edit the [run](../../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl_inrae.conf_**
+We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e **_nginx_ssl_inrae.conf_**
 
 ```shell
 # NGINX configuration file
@@ -168,9 +168,8 @@ NGINX_CONF=nginx_ssl_inrae.conf
 
 #### Openresty / lua
 
-* https://github.com/zmartzone/lua-resty-openidc/blob/master/lib/resty/openidc.lua
-* https://github.com/bungle/lua-resty-session/blob/master/lib/resty/session.lua
-* https://github.com/ledgetech/lua-resty-http/blob/master/lib/resty/http.lua
+* https://github.com/openresty/lua-nginx-module
+* https://github.com/zmartzone/lua-resty-openidc
 
 
 
