@@ -10,7 +10,7 @@
 
 ## Implementation
 
-* Regarding the choice of software (Nginx and Keycloak) as well as a large part of their configuration, we will rely almost entirely on the elements described in the [previous wiki page](../Single-Sign-On). In the remainder of this document, only additions or modifications to the configuration will be discussed.
+* Regarding the choice of software (Nginx and Keycloak) as well as a large part of their configuration, we will rely almost entirely on the elements described in the [previous wiki page](Single-Sign-On). In the remainder of this document, only additions or modifications to the configuration will be discussed.
 
 * We need to edit the [run](../blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
 
