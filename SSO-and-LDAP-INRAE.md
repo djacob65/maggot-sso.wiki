@@ -131,7 +131,7 @@ NGINX_CONF=nginx_ssl_inrae.conf
           1) the oauth2-compliant 'userinfo' URL,
           2) the scope allowing us to retrieve certain information on which we will define access permissions,
           3) and possibly an item restricting access, e.g the INRAE unit number.
-    * the **_ADMINUSERS_** array defines the list of users having the admin rights. Indeed, unlike the previous scenario where Keycloak allows us to define a specific role corresponding to that of administrator, this possibility is not offered with an external IP address. Only information concerning the location and administrative assignment of users is returned to us.
+    * the **_ADMINUSERS_** array defines the list of users having the admin rights. Indeed, unlike the previous scenario where Keycloak allows us to define a specific role corresponding to that of administrator, this possibility is not offered with an external IP. Only information concerning the location and administrative assignment of users is returned to us.
 
 ![image](https://github.com/user-attachments/assets/c43e89ba-0910-4810-85e0-fbe3f7745e0e)
 
