@@ -22,7 +22,7 @@
 
 <hr>
 
-### 1 - LDAP INRAE ​​(pre-production) connected to an external Identity Provider
+### 1 - LDAP INRAE ​​(pre-production) via an Identity Broker
 
 In this approach:
 
