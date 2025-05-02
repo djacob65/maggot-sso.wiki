@@ -14,7 +14,9 @@
 
 * We need to edit the [run](../blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
 
-* There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP.
+* There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
+
+![image](https://github.com/user-attachments/assets/1dd70dcd-f9d3-4e5c-acad-718ce1e96c32)
 
 <br>
 
