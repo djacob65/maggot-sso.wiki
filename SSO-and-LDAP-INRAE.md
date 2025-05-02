@@ -16,7 +16,7 @@
 
 * There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
 
-![image](https://github.com/user-attachments/assets/28ff8154-3730-4288-9ed7-f1130875fb8c)
+![image](https://github.com/user-attachments/assets/040a387b-a20a-4b31-b9e3-707f94ed9ac3)
 
 <br>
 
