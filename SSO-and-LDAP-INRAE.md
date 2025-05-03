@@ -18,7 +18,7 @@
 
 ![image](https://github.com/user-attachments/assets/f4e6452b-ac04-4371-9681-f4c29b1110cd)
 
-* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, metadata is added to the HTTP header when transmitting access information to the application (_5, blue_ and _8, brown_). In the case of _Maggot_, a dedicated script for checking the authorisations has been added (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)).
+* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, metadata is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_). In the case of _Maggot_, a dedicated script for checking the authorisations has been added (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)).
 
 
 <br>
