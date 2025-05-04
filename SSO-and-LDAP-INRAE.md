@@ -16,7 +16,7 @@
 
 * There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
 
-![image](https://github.com/user-attachments/assets/f4e6452b-ac04-4371-9681-f4c29b1110cd)
+![image](https://github.com/user-attachments/assets/0bf11861-d38d-4eb2-b54d-108e3a00ede4)
 
 * In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, metadata is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_). In the case of _Maggot_, a dedicated script for checking the authorisations has been added (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)).
 
