@@ -4,7 +4,7 @@
 
 <br>
 
-**Note** : We assume we have an internet domain name that can be found with a DNS lookup. Likewise, we assume that we have up-to-date SSL certificates corresponding to our internet domain name (see [getssl](../tree/main/getssl)).
+**Note** : We assume we have an internet domain name that can be found with a DNS lookup. Likewise, we assume that we have up-to-date SSL certificates corresponding to our internet domain name (see [getssl](https://github.com/djacob65/maggot-sso/tree/main/getssl)).
 
 <br>
 
@@ -12,7 +12,7 @@
 
 * Regarding the choice of software (Nginx and Keycloak) as well as a large part of their configuration, we will rely almost entirely on the elements described in the [previous wiki page](Single-Sign-On). In the remainder of this document, only additions or modifications to the configuration will be discussed.
 
-* We need to edit the [run](../blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
+* We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
 
 * There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
 
@@ -37,7 +37,7 @@ In this approach:
 
 <br>
 
-We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl.conf](../blob/main/nginx/nginx_ssl.conf)
+We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl.conf)
 
 ```shell
 # NGINX configuration file
@@ -114,7 +114,7 @@ In this approach, we do not need keycloak. Indeed the external Identity Provider
 
 <br>
 
-We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl_inrae.conf](../blob/main/nginx/nginx_ssl_inrae.conf)
+We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl_inrae.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl_inrae.conf)
 
 ```shell
 # NGINX configuration file
