@@ -78,7 +78,7 @@ NGINX_CONF=nginx_ssl.conf
 
 * **User's web browser** : Once the configuration is complete, we must restart all dockers. An overview of the authentication/authorization process is given below:
 
-![image](https://github.com/user-attachments/assets/d7d35129-332d-49f5-a879-60e79e09a9c7)
+![image](https://github.com/user-attachments/assets/0a9fb0d8-5441-436a-80cf-a6e7542adf17)
 
 <br>
 
