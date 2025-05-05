@@ -16,7 +16,7 @@
 
 * There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
 
-![image](https://github.com/user-attachments/assets/0bf11861-d38d-4eb2-b54d-108e3a00ede4)
+![image](https://github.com/user-attachments/assets/11e715c8-ad3b-4358-a00b-a6a9ecb6d978)
 
 * In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, metadata is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
 
@@ -76,19 +76,19 @@ NGINX_CONF=nginx_ssl.conf
 
 <br>
 
-* Once the configuration is complete, we must restart all dockers. An overview of the authentication/authorization process is given below:
+* **User's web browser** : Once the configuration is complete, we must restart all dockers. An overview of the authentication/authorization process is given below:
 
 ![image](https://github.com/user-attachments/assets/d7d35129-332d-49f5-a879-60e79e09a9c7)
 
 <br>
 
-* Header information (defined in the nginx configuration file) is provided to Maggot to determine access rights, primarily based on the role set in the keycloak configuration.
+* **User's web browser** : Header information (defined in the nginx configuration file) is provided to Maggot to determine access rights, primarily based on the role set in the keycloak configuration.
 
-![image](https://github.com/user-attachments/assets/9c2bc1a6-3e2a-401b-bcee-1af6136fd3ab)
+![image](https://github.com/user-attachments/assets/12bfa133-08f7-4b70-b0d8-c0e188fb4033)
 
 <br>
 
-* Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the **_DEV_** option has been set to 1 in the Maggot configuration file (**_web/inc/config/config.inc_**).
+* **User's web browser** : Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the **_DEV_** option has been set to 1 in the Maggot configuration file (**_web/inc/config/config.inc_**).
 
 ![image](https://github.com/user-attachments/assets/07d547fe-8e3a-40c2-a600-ddc924c10291)
 
@@ -142,19 +142,19 @@ NGINX_CONF=nginx_ssl_inrae.conf
 
 ![image](https://github.com/user-attachments/assets/c43e89ba-0910-4810-85e0-fbe3f7745e0e)
 
-* Once the configuration is complete, we must restart all dockers. An overview of the authentication process is given below:
+* **User's web browser** : Once the configuration is complete, we must restart all dockers. An overview of the authentication process is given below:
 
 ![image](https://github.com/user-attachments/assets/674a6ec0-8538-48e5-8c57-571262b1fcbf)
 
 <br>
 
-* Header information (defined in the nginx configuration file) is provided to Maggot to determine authentication rights, primarily based on some attributes provided by the external IP.
+* **User's web browser** : Header information (defined in the nginx configuration file) is provided to Maggot to determine authentication rights, primarily based on some attributes provided by the external IP.
 
 ![image](https://github.com/user-attachments/assets/2e37d349-6161-41e5-963f-0b4b77e07051)
 
 <br>
 
-* Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the **_DEV_** option has been set to 1 in the Maggot configuration file (**_web/inc/config/config.inc_**).
+* **User's web browser** : Flowchart showing the sequences for determining access rights in Maggot. Correspondingly, the information is provided in the browser console when the **_DEV_** option has been set to 1 in the Maggot configuration file (**_web/inc/config/config.inc_**).
 
 ![image](https://github.com/user-attachments/assets/67f8866b-3d9e-4d2d-9337-6e1167386f59)
 
