@@ -140,7 +140,7 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 
 <br>
 
-* After authentication, we can retrieve the token within the Maggot application (or another one) to decode it to retrieve its [payload](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure). 
+* After authentication, we can retrieve the token within the Maggot application (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)) to decode it to retrieve its [payload](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure).
 * See information related to certain programming languages : [PHP](https://medium.com/@selieshjksofficial/creating-and-managing-jwt-tokens-in-php-b6c1fc6c1b46), [Python](https://pyjwt.readthedocs.io/en/latest/usage.html#), [R](https://cloud.r-project.org/web/packages/jose/vignettes/jwt.html), [Javascript](https://medium.com/@feldjesus/how-to-decode-a-jwt-token-175305335024) or to certain frameworks: [PHP Symfony](https://symfony.com/bundles/LexikJWTAuthenticationBundle/current/2-data-customization.htm), [Django](https://stackoverflow.com/questions/62877088/how-to-decode-and-verify-simple-jwt-django-rest-framework-token).
 <br>
 
