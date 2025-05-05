@@ -1,1 +1,4 @@
-Welcome to the maggot-sso wiki!
+### Welcome to the wiki pages of Maggot-SSO
+
+#### Authors : Daniel Jacob, INRAE, 2025
+
