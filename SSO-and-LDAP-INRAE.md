@@ -102,7 +102,7 @@ NGINX_CONF=nginx_ssl.conf
 
 * **keycloak** : It is best to define a default role to be assigned to each new user. You can do that in Keycloak by defining the defaut roles for a client in a realm. The figure below show how to proceed :
 
-![image](https://github.com/user-attachments/assets/18af8ec3-55b5-41f4-87e4-8aa5e028cdf4)
+![image](https://github.com/user-attachments/assets/e89a6208-8410-44a1-a5bb-4bcb0d2f7e1f)
 
 <br><br>
 
