@@ -1,6 +1,7 @@
 ## Purpose
 
-* Implement a [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) solution for authentication by integrating an external LDAP-based identity provider. Example with INRAE ​​pre-production.
+* Implement a [Single Sign-On](https://en.wikipedia.org/wiki/Single_sign-on) (SSO) solution for authentication via an external authentication portal.
+Example with the INRAE ​​authentication portal in pre-production (INRAE ​​Portal for short)
 
 <br>
 
@@ -12,13 +13,15 @@
 
 * Regarding the choice of software (Nginx and Keycloak) as well as a large part of their configuration, we will rely almost entirely on the elements described in the [previous section](https://github.com/djacob65/maggot-sso/wiki/Single-Sign-On). In the remainder of this document, only additions or modifications to the configuration will be discussed.
 
+* In this document, "_external_" means that the identity provider is not managed by us but by an external instance; unlike the so-called "_local_" identity provider that we have installed (most often on the same nginx server) and with which we have administrator access.
+
 * We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
 
 * There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
 
-![image](https://github.com/user-attachments/assets/11e715c8-ad3b-4358-a00b-a6a9ecb6d978)
+![image](https://github.com/user-attachments/assets/f6f066f7-53af-453d-a584-163922f1f6cf)
 
-* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, metadata is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
+* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, a label of the origin of the flow is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
 
 * In the case of _Maggot_, a dedicated script for checking the authorisations has been added (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)).
 
@@ -27,7 +30,7 @@
 
 <hr>
 
-### 1 - LDAP INRAE ​​(pre-production) via an Identity Broker
+### 1 - INRAE Portal ​​(pre-production) via an Identity Broker
 
 In this approach:
 
@@ -108,7 +111,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <hr>
 
-### 2 - LDAP INRAE (preproduction) as a unique Identity provider
+### 2 - INRAE Portal (preproduction) as a unique Identity provider
 
 * based on [LemonLDAP](https://lemonldap-ng.org/documentation/latest/)
 
