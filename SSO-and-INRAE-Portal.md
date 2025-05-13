@@ -21,7 +21,7 @@ Example with the INRAE ​​authentication portal in pre-production (INRAE ​�
 
 ![image](https://github.com/user-attachments/assets/f6f066f7-53af-453d-a584-163922f1f6cf)
 
-* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, a label of the origin of the flow is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
+* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, a label of the origin of the flow (**_IP_NAME_**) is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
 
 * In the case of _Maggot_, a dedicated script for checking the authorisations has been added (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)).
 
