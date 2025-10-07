@@ -180,7 +180,7 @@ NGINX_CONF=nginx_ssl_inrae.conf
 
 * Technical documentation : https://am.wiki.inrae.fr/doku.php?id=public:corpus:protocole:oidc:informationtechnique:start
 
-* List of attributes : https://test-oidc.recette.inrae.fr/prod/
+* List of attributes : https://test-saml.recette.inrae.fr/prod/
 
 #### LemonLDAP
 
