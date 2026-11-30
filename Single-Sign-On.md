@@ -85,39 +85,39 @@
 
 * **nginx**: The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
 
-```lua
-require("sessions_store")
-local opts = {
-     redirect_uri = "http://10.0.0.106/maggot/Maggot/redirect_uri",
-     discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
-     client_id = "maggot",
-     client_secret = "GUWHrrBXnJp3dtT3Nl15olqDgyxaGGx2",
-     scope = "openid email",
-     access_token_expires_leeway = 30,
-     renew_access_token_on_expiry = true,
-     redirect_uri_scheme = "http",
-     logout_path = "/maggot/logout",
-     revoke_tokens_on_logout = true,
-     redirect_after_logout_uri = "http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/logout?client_id=maggot",
-     redirect_after_logout_with_id_token_hint = false,
-     session_contents = {id_token=true, access_token=true},
-     session_store = shared_dict_session_store("session_cache_realm1")
-}
+    ```lua
+    require("sessions_store")
+    local opts = {
+         redirect_uri = "http://10.0.0.106/maggot/Maggot/redirect_uri",
+         discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
+         client_id = "maggot",
+         client_secret = "GUWHrrBXnJp3dtT3Nl15olqDgyxaGGx2",
+         scope = "openid email",
+         access_token_expires_leeway = 30,
+         renew_access_token_on_expiry = true,
+         redirect_uri_scheme = "http",
+         logout_path = "/maggot/logout",
+         revoke_tokens_on_logout = true,
+         redirect_after_logout_uri = "http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/logout?client_id=maggot",
+         redirect_after_logout_with_id_token_hint = false,
+         session_contents = {id_token=true, access_token=true},
+         session_store = shared_dict_session_store("session_cache_realm1")
+    }
 
-local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience=opts.client_id})
-if err then
-     ngx.status = 403
-     ngx.exit(ngx.HTTP_FORBIDDEN)
-end
+    local res, err = require("resty.openidc").authenticate(opts,nil,nil,{name=opts.client_id, audience=opts.client_id})
+    if err then
+        ngx.status = 403
+        ngx.exit(ngx.HTTP_FORBIDDEN)
+    end
 
-ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
-ngx.req.set_header("IP_NAME", "KEYCLOAK")
-```
+    ngx.req.set_header("Authorization", "Bearer " .. res.access_token)
+    ngx.req.set_header("IP_NAME", "KEYCLOAK")
+    ```
 <br>
 
 * **Maggot** : In the configuration file **_web/inc/config/config.inc_** the admin group must be defined in the **_ADMINGROUP_** variable. This is to determine which keycloak role gives access in administrator mode.
 
-![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
+    ![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
 
 <br>
 
@@ -134,7 +134,7 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 
 * **User's web browser**: When you want to access the application's web page (here http://10.0.0.106/maggot/), you are redirected to the keycloak login page (assuming you have chosen the ***maggot*** theme in the realm configuration regarding the ***login*** function (see [How to customize the login page](https://www.baeldung.com/keycloak-custom-login-page))
 
-![maggot-login](https://github.com/user-attachments/assets/a64a5a6f-2154-49c7-80e1-0661b48aef7f)
+    ![maggot-login](https://github.com/user-attachments/assets/a64a5a6f-2154-49c7-80e1-0661b48aef7f)
 
 <br>
 
@@ -144,9 +144,7 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 
 * **User's web browser**: To log out, simply call the url http://10.0.0.106/maggot/logout and you will get the keycloak logout page.
 
-<br>
-
-![maggot-logout](https://github.com/user-attachments/assets/016920b9-4805-45ba-b7d3-e2ef7e43a166)
+    ![maggot-logout](https://github.com/user-attachments/assets/016920b9-4805-45ba-b7d3-e2ef7e43a166)
 
 <br>
 <br>
@@ -175,7 +173,7 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 
 * **nginx**: The corresponding configuration part in the [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf) file
 
-```lua
+    ```lua
        local opts = {
            discovery = "http://10.0.0.106:8080/realms/Maggot/.well-known/openid-configuration",
            client_id = "api-maggot",
@@ -189,107 +187,107 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
            ngx.status = 403
            ngx.exit(ngx.HTTP_FORBIDDEN)
         end
-```
+    ```
 
 <br>
 
 * **CLI** : Example of a bash script using [cURL](https://en.wikipedia.org/wiki/CURL) and [./jq](https://jqlang.github.io/jq/download/)
 
-```python
-# Keycloak variables
-CLIENT_ID='api-maggot'
-CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
-TOKEN_URL='http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/token'
+    ```bash
+    # Keycloak variables
+    CLIENT_ID='api-maggot'
+    CLIENT_SECRET='FYFBOxpWl6spQ9of62ljGhR7v6NcnBS7'
+    TOKEN_URL='http://10.0.0.106:8080/realms/Maggot/protocol/openid-connect/token'
 
-# User credentials
-USERNAME='djacob'
-PASSWORD='djpassword'
+    # User credentials
+    USERNAME='djacob'
+    PASSWORD='djpassword'
 
-# Web API URL
-API_URL='http://10.0.0.106/maggot/metadata/frim1?format=maggot'
+    # Web API URL
+    API_URL='http://10.0.0.106/maggot/metadata/frim1?format=maggot'
 
-# Get Access Token
-JSON=$(curl -s -H 'Content-Type: application/x-www-form-urlencoded' \
-      -d "client_id=$CLIENT_ID" -d "client_secret=$CLIENT_SECRET" \
-      -d 'grant_type=password' -d "username=$USERNAME" -d "password=$PASSWORD" $TOKEN_URL)
+    # Get Access Token
+    JSON=$(curl -s -H 'Content-Type: application/x-www-form-urlencoded' \
+          -d "client_id=$CLIENT_ID" -d "client_secret=$CLIENT_SECRET" \
+          -d 'grant_type=password' -d "username=$USERNAME" -d "password=$PASSWORD" $TOKEN_URL)
 
-TOKEN=$(echo $JSON | jq -r '.access_token')
-REFRESH_TOKEN=$(echo $JSON | jq -r '.refresh_token')
+    TOKEN=$(echo $JSON | jq -r '.access_token')
+    REFRESH_TOKEN=$(echo $JSON | jq -r '.refresh_token')
 
-# Extracting the payload from the access token (optional)
-echo $TOKEN | sed -e "s/\./\n/g" | head -n -1 | tail -1 | base64 --decode 2>/dev/null | jq
+    # Extracting the payload from the access token (optional)
+    echo $TOKEN | sed -e "s/\./\n/g" | head -n -1 | tail -1 | base64 --decode 2>/dev/null | jq
 
-# Make a request to the protected API
-# Note: API-KEY is needed in the header
-curl -s -H 'accept: application/json' -H "API-KEY: XX" -H "Authorization: Bearer $TOKEN" \
-     -X GET $API_URL; echo; echo;
-```
+    # Make a request to the protected API
+    # Note: API-KEY is needed in the header
+    curl -s -H 'accept: application/json' -H "API-KEY: XX" -H "Authorization: Bearer $TOKEN" \
+         -X GET $API_URL; echo; echo;
+    ```
 
 <br>
 
 * **Note**: it is necessary to specify **in the header** of the request **the 'API-KEY' variable** with any value. Indeed it is by this means that we can differentiate between the two types of access (direct access vs redirection to the login page). See [nginx.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx.conf):
 
-```lua
-if ngx.req.get_headers()["API-KEY"] ~= nil then
-... direct access ...
-else
-... redirection to the login page ...
-end
-```
+    ```lua
+    if ngx.req.get_headers()["API-KEY"] ~= nil then
+    ... direct access ...
+    else
+    ... redirection to the login page ...
+    end
+    ```
 
 <br>
 
 * Example of a payload of a [JWT](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure):
 
-```json
-{
-  "exp": 1729776742,
-  "iat": 1729776442,
-  "jti": "0d08be5c-e0b0-4b89-8680-848589d0eb9c",
-  "iss": "http://10.0.0.106:8080/realms/Maggot",
-  "aud": "account",
-  "sub": "233a2dc3-b7df-46b2-9d5e-52bd17fd00b6",
-  "typ": "Bearer",
-  "azp": "api-maggot",
-  "sid": "78b62332-463f-4271-a40f-b38e91546260",
-  "acr": "1",
-  "allowed-origins": [
-    "*"
-  ],
-  "realm_access": {
-    "roles": [
-      "offline_access",
-      "uma_authorization",
-      "default-roles-maggot"
-    ]
-  },
-  "resource_access": {
-    "api-maggot": {
-      "roles": [
-        "team1"
-      ]
-    },
-    "account": {
-      "roles": [
-        "manage-account",
-        "manage-account-links",
-        "view-profile"
-      ]
-    },
-    "maggot": {
-      "roles": [
-        "team1"
-      ]
+    ```json
+    {
+      "exp": 1729776742,
+      "iat": 1729776442,
+      "jti": "0d08be5c-e0b0-4b89-8680-848589d0eb9c",
+      "iss": "http://10.0.0.106:8080/realms/Maggot",
+      "aud": "account",
+      "sub": "233a2dc3-b7df-46b2-9d5e-52bd17fd00b6",
+      "typ": "Bearer",
+      "azp": "api-maggot",
+      "sid": "78b62332-463f-4271-a40f-b38e91546260",
+      "acr": "1",
+      "allowed-origins": [
+        "*"
+      ],
+      "realm_access": {
+        "roles": [
+          "offline_access",
+          "uma_authorization",
+          "default-roles-maggot"
+        ]
+      },
+      "resource_access": {
+        "api-maggot": {
+          "roles": [
+            "team1"
+          ]
+        },
+        "account": {
+          "roles": [
+            "manage-account",
+            "manage-account-links",
+            "view-profile"
+          ]
+        },
+        "maggot": {
+          "roles": [
+            "team1"
+          ]
+        }
+      },
+      "scope": "profile email",
+      "email_verified": false,
+      "name": "Daniel Jacob",
+      "preferred_username": "djacob",
+      "given_name": "Daniel",
+      "family_name": "Jacob",
+      "email": "daniel.jacob@inrae.fr"
     }
-  },
-  "scope": "profile email",
-  "email_verified": false,
-  "name": "Daniel Jacob",
-  "preferred_username": "djacob",
-  "given_name": "Daniel",
-  "family_name": "Jacob",
-  "email": "daniel.jacob@inrae.fr"
-}
-```
+    ```
 <br>
 <br>
