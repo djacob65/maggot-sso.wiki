@@ -67,7 +67,7 @@ NGINX_CONF=nginx_ssl.conf
 
 <br>
 
-* **nginx** : In the configuration file **nginx/lua/maggot.lua**, IP Name defined as **KEYCLOAK** must to be put in the HTTP header.
+* **nginx** : In the configuration file **nginx/lua/maggot.lua**, IP Name must be defined as **KEYCLOAK**.
 
 <img width="906" height="328" alt="image" src="https://github.com/user-attachments/assets/e011dd1b-1600-45d5-bc00-52456cb2588b" />
 
@@ -135,7 +135,7 @@ NGINX_CONF=nginx_ssl_inrae.conf
 * **_nginx_** : In the configuration file **nginx/lua/maggot_inrae.lua** 
     * **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IP
     * The **_scope_** field, besides standard scopes like '_openid_', '_profile_' and '_email_' can contain other specific scopes, e.g '_supannEntiteAffectattion_' that allows us to retrieve administrative affectation information.
-    * information to be put in the HTTP header must be defined. This includes the **_IP Name_** as **_INRAE_PREPROD_** and also the access token.
+    * **_IP Name_** must be defined as **_INRAE_PREPROD_**.
 
 <img width="964" height="222" alt="image" src="https://github.com/user-attachments/assets/cb0d94b0-5e5f-4a12-8d5b-ff1b91e1779d" />
 
