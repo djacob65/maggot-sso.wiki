@@ -42,10 +42,10 @@ In this approach:
 
 We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl.conf)
 
-```shell
-# NGINX configuration file
-NGINX_CONF=nginx_ssl.conf 
-```
+   ```bash
+   # NGINX configuration file
+   NGINX_CONF=nginx_ssl.conf 
+   ```
 
 <br>
 
@@ -69,13 +69,13 @@ NGINX_CONF=nginx_ssl.conf
 
 * **nginx** : In the configuration file **nginx/lua/maggot.lua**, IP Name must be defined as **KEYCLOAK**.
 
-<img width="942" height="343" alt="image" src="https://github.com/user-attachments/assets/d8e8985e-f670-49fe-8144-4db6faa96d67" />
+    <img width="942" height="343" alt="image" src="https://github.com/user-attachments/assets/d8e8985e-f670-49fe-8144-4db6faa96d67" />
 
 <br>
 
 * **Maggot** : In the configuration file **_web/inc/config/config.inc_** the admin group must be defined in the **_ADMINGROUP_** variable. This is to determine which keycloak role gives access in administrator mode.
 
-![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
+    ![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
 
 <br>
 
@@ -125,31 +125,29 @@ In this approach, we do not need keycloak. Indeed the external Identity Provider
 
 We need to edit the [run2](https://github.com/djacob65/maggot-sso/blob/main/run2) file, then choose the right nginx configuration file, i.e [nginx_ssl_inrae.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl_inrae.conf)
 
-```shell
-# NGINX configuration file
-NGINX_CONF=nginx_ssl_inrae.conf 
-```
+   ```bash
+    # NGINX configuration file
+    NGINX_CONF=nginx_ssl_inrae.conf 
+   ```
 
 <br>
 
 * **_nginx_** : In the configuration file **nginx/lua/maggot_inrae.lua** 
     * **discovery**, **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IP
     * The **_scope_** field, besides standard scopes like '_openid_', '_profile_' and '_email_' can contain other specific scopes, e.g '_supannEntiteAffectattion_' that allows us to retrieve administrative affectation information.
-    * **_IP Name_** must be defined as **_INRAE_PREPROD_**.
+    * **_IP Name_** must be defined as **_INRAE_PREPROD_**. <br><br>
 
-<img width="952" height="212" alt="image" src="https://github.com/user-attachments/assets/ef148698-e846-4532-b24b-da1c31790ff0" />
-
-<br>
+    <img width="952" height="212" alt="image" src="https://github.com/user-attachments/assets/ef148698-e846-4532-b24b-da1c31790ff0" />
 
 * **_Maggot_** : In the configuration file **_web/inc/config/config.inc_** 
     * the admin group must be defined in the **_ADMINGROUP_** variable. 
-    * the **_AUTH_IP_** array must have an entry for each IP name, e.g "INRAE_PREPROD". This is because the access token returned by LemonLDAP only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IP name, we need to define
-          1) the oauth2-compliant 'userinfo' URL,
-          2) the scope allowing us to retrieve certain information on which we will define access permissions,
-          3) and possibly an array of items restricting access, e.g the INRAE unit number.
     * the **_ADMINUSERS_** array defines the list of users having the admin rights. Indeed, unlike the previous scenario where Keycloak allows us to define a specific role corresponding to that of administrator, this possibility is not offered with an external IP. Only information concerning the location and administrative assignment of users is returned to us.
+    * the **_AUTH_IP_** array must have an entry for each IP name, e.g "INRAE_PREPROD". This is because the access token returned by LemonLDAP only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IP name, we need to define
+        1. the oauth2-compliant 'userinfo' URL,
+        2. the scope allowing us to retrieve certain information on which we will define access permissions,
+        3. and possibly an array of items restricting access, e.g the INRAE unit number.<br><br>
 
-![image](https://github.com/user-attachments/assets/c43e89ba-0910-4810-85e0-fbe3f7745e0e)
+        <img width="731" height="237" alt="image" src="https://github.com/user-attachments/assets/88e1616c-5694-4b1c-82de-611e9c9cdd58" />
 
 * **User's web browser** : Once the configuration is complete, we must restart all dockers. An overview of the authentication process is given below:
 
