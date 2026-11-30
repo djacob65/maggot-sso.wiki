@@ -136,8 +136,6 @@ ngx.req.set_header("IP_NAME", "KEYCLOAK")
 
 ![maggot-login](https://github.com/user-attachments/assets/a64a5a6f-2154-49c7-80e1-0661b48aef7f)
 
-* See an [online example](https://wapnmr.fr/maggot)
-
 <br>
 
 * After authentication, we can retrieve the token within the Maggot application (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)) to decode it to retrieve its [payload](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure).
