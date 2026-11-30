@@ -40,7 +40,7 @@ In this approach:
 
 <br>
 
-We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl.conf)
+We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl.conf)
 
 ```shell
 # NGINX configuration file
@@ -123,7 +123,7 @@ In this approach, we do not need keycloak. Indeed the external Identity Provider
 
 <br>
 
-We need to edit the [run](../blob/main/run) file, then choose the right nginx configuration file, i.e [nginx_ssl_inrae.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl_inrae.conf)
+We need to edit the [run2](https://github.com/djacob65/maggot-sso/blob/main/run2) file, then choose the right nginx configuration file, i.e [nginx_ssl_inrae.conf](https://github.com/djacob65/maggot-sso/blob/main/nginx/nginx_ssl_inrae.conf)
 
 ```shell
 # NGINX configuration file
