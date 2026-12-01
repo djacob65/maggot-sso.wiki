@@ -21,8 +21,8 @@ Example with the INRAE ​​authentication portal in pre-production (INRAE ​�
 
 ![image](https://github.com/user-attachments/assets/f6f066f7-53af-453d-a584-163922f1f6cf)
 
-* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what). To distinguish the two flows, a label of the origin of the flow (**_IP_NAME_**) is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
-
+* To distinguish the two flows, a label of the origin of the flow (**_IP_NAME_**) is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
+* In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what).
 * In the case of _Maggot_, a dedicated script for checking the authorisations has been added (see [web/inc/functions/auth.inc](https://github.com/inrae/pgd-mmdt/blob/main/web/inc/functions/auth.inc)).
 
 
@@ -75,7 +75,7 @@ We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run) 
 
 * **Maggot** : In the configuration file **_web/inc/config/config.inc_** the admin group must be defined in the **_ADMINGROUP_** variable. This is to determine which keycloak role gives access in administrator mode.
 
-    ![image](https://github.com/user-attachments/assets/6e392a80-a84a-4bb9-94a4-d567df046b9a)
+    <img width="544" height="158" alt="image" src="https://github.com/user-attachments/assets/bda88a25-0d64-4f7c-9cd8-7e4064fd7308" />
 
 <br>
 
@@ -147,7 +147,7 @@ We need to edit the [run2](https://github.com/djacob65/maggot-sso/blob/main/run2
         2. the scope allowing us to retrieve certain information on which we will define access permissions,
         3. and possibly an array of items restricting access, e.g the INRAE unit number.<br><br>
 
-        <img width="731" height="237" alt="image" src="https://github.com/user-attachments/assets/88e1616c-5694-4b1c-82de-611e9c9cdd58" />
+        <img width="1012" height="213" alt="image" src="https://github.com/user-attachments/assets/6f3840c1-f94b-4c23-9bf1-b3b5af41c80b" />
 
 * **User's web browser** : Once the configuration is complete, we must restart all dockers. An overview of the authentication process is given below:
 
