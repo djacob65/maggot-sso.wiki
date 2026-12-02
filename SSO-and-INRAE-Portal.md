@@ -17,7 +17,7 @@ Example with the INRAE ​​authentication portal in pre-production (INRAE ​�
 
 * We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run), then adapt parameters, especially check that there are the right ports i.e **_443_** for **_Nginx_** and **_8443_** for **_Keycloak_**.
 
-* There are two ways to implement authentication based on an external Identity Provider (IP): we use **_1_**) either a local IP acting as an _Identity Broker_ to which we connect another external IP, or **_2_**) only the external IP, as shown below :
+* There are two ways to implement authentication based on an external Identity Provider (IdP): we use **_1_**) either a local IdP acting as an _Identity Broker_ to which we connect another external IdP, or **_2_**) only the external IdP, as shown below :
 
 ![image](https://github.com/user-attachments/assets/f6f066f7-53af-453d-a584-163922f1f6cf)
 
@@ -115,11 +115,13 @@ We need to edit the [run](https://github.com/djacob65/maggot-sso/blob/main/run) 
 
 * based on [LemonLDAP](https://lemonldap-ng.org/documentation/latest/)
 
-In this approach, we do not need keycloak. Indeed the external Identity Provider (IP) :
+In this approach, we do not need keycloak. Indeed the external Identity Provider (IdP) :
 
 * manages access and therefore must set the authorization attributes specific to each user (i.e. groups, roles and other entities; e.g. supannEntiteAffectation scope)
 
 * manages the authentication attributes (i.e. associated with OIDC scopes) 
+
+**Note**: Instead of the `run` script, we should use the `run2` script, which launches only the proxy server (i.e., the Nginx Docker container).
 
 <br>
 
@@ -133,7 +135,7 @@ We need to edit the [run2](https://github.com/djacob65/maggot-sso/blob/main/run2
 <br>
 
 * **_nginx_** : In the configuration file **nginx/lua/maggot_inrae.lua** 
-    * **discovery**, **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IP
+    * **discovery**, **_client_id_** and **_client_secret_** must have been provided by the administrator of the external IdP
     * The **_scope_** field, besides standard scopes like '_openid_', '_profile_' and '_email_' can contain other specific scopes, e.g '_supannEntiteAffectattion_' that allows us to retrieve administrative affectation information.
     * **_IP Name_** must be defined as **_INRAE_PREPROD_**. <br><br>
 
@@ -141,8 +143,8 @@ We need to edit the [run2](https://github.com/djacob65/maggot-sso/blob/main/run2
 
 * **_Maggot_** : In the configuration file **_web/inc/config/config.inc_** 
     * the admin group must be defined in the **_ADMINGROUP_** variable. 
-    * the **_ADMINUSERS_** array defines the list of users having the admin rights. Indeed, unlike the previous scenario where Keycloak allows us to define a specific role corresponding to that of administrator, this possibility is not offered with an external IP. Only information concerning the location and administrative assignment of users is returned to us.
-    * the **_AUTH_IP_** array must have an entry for each IP name, e.g "INRAE_PREPROD". This is because the access token returned by LemonLDAP only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IP name, we need to define
+    * the **_ADMINUSERS_** array defines the list of users having the admin rights. Indeed, unlike the previous scenario where Keycloak allows us to define a specific role corresponding to that of administrator, this possibility is not offered with an external IdP. Only information concerning the location and administrative assignment of users is returned to us.
+    * the **_AUTH_IP_** array must have an entry for each IdP name, e.g "INRAE_PREPROD". This is because the access token returned by LemonLDAP only contains the standard OIDC attributes. Therefore, a specific query is required to retrieve other attributes. For each IdP name, we need to define
         1. the oauth2-compliant 'userinfo' URL,
         2. the scope allowing us to retrieve certain information on which we will define access permissions,
         3. and possibly an array of items restricting access, e.g the INRAE unit number.<br><br>
@@ -155,7 +157,7 @@ We need to edit the [run2](https://github.com/djacob65/maggot-sso/blob/main/run2
 
 <br>
 
-* **User's web browser** : Header information (defined in the nginx configuration file) is provided to Maggot to determine authentication rights, primarily based on some attributes provided by the external IP.
+* **User's web browser** : Header information (defined in the nginx configuration file) is provided to Maggot to determine authentication rights, primarily based on some attributes provided by the external IdP.
 
 ![image](https://github.com/user-attachments/assets/2e37d349-6161-41e5-963f-0b4b77e07051)
 
