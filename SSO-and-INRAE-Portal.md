@@ -19,7 +19,7 @@ Example with the INRAE ​​authentication portal in pre-production (INRAE ​�
 
 * There are two ways to implement authentication based on an external Identity Provider (IdP): we use **_1_**) either a local IdP acting as an _Identity Broker_ to which we connect another external IdP, or **_2_**) only the external IdP, as shown below :
 
-![image](https://github.com/user-attachments/assets/f6f066f7-53af-453d-a584-163922f1f6cf)
+<img width="863" height="536" alt="image" src="https://github.com/user-attachments/assets/d64ac958-bf46-402a-a052-f96db271a3c6" />
 
 * To distinguish the two flows, a label of the origin of the flow (**_IP_NAME_**) is added to the HTTP header when transmitting access information to the application (_4, blue_ and _8, brown_).
 * In both cases, Identity Providers manage _authentications_ i.e checking of the user identity, and the application (here _Maggot_) must manage _authorisations_ (who has access to what).
