@@ -124,7 +124,7 @@ In this approach, we do not need keycloak. Indeed the external Identity Provider
 **Note**: 
 
 * Instead of the `run` script, we should use the `run2` script, which launches only the proxy server (i.e., the Nginx Docker container).
-* When requesting the creation of access to the SSO layer from the authentication portal administrators, you must specify the addition of the `preferred_username` and `supannEntiteAffectation` scopes.
+* When requesting the creation of access to the SSO layer from the authentication portal administrators, you must specify the addition of the `preferred_username` and `supannEntiteAffectation` attributes.
 
 <br>
 
